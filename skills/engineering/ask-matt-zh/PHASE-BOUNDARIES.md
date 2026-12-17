@@ -10,7 +10,7 @@
 | ------------ | --------------------------------------------------------------- |
 | **Continue** | 留在当前 session。完全不做 context 切换。                         |
 | **`/clear`** | 清空 context window，从零开始。                                   |
-| **`/handoff`** | 写出一份可携带的 markdown 文件，用它随时随地 seed 一个新 session。 |
+| **`/handoff-zh`** | 写出一份可携带的 markdown 文件，用它随时随地 seed 一个新 session。 |
 | **Subagent** | 把任务送进它自己的 context window，拿回一份报告。                  |
 | **`/compact`** | 压缩当前 context，用 summary seed 一个新 session。                |
 
@@ -24,14 +24,14 @@
 
 选错这一步的代价是单向的。清掉一个 *relevant* 的 context，你就失去了你构建之物背后的 **why**，再怎么回读 diff 也要不回来。
 
-**3. 你需要 hand off 吗？** `/handoff` 很窄。只有以下情况才需要它：
+**3. 你需要 hand off 吗？** `/handoff-zh` 很窄。只有以下情况才需要它：
 
 - 换到 **new harness**（Claude -> Codex），
 - 移到 **new directory** 或 repo，
 - 把工作交给 **colleague**，
 - 或者在 **phase 中途** 分叉一个 side task，而不打乱你正在做的事。
 
-这个列表就是全部条款。`/handoff` 买到的是 **portability**：一份能随行移动的文件。如果没有东西在移动，你就不需要它。
+这个列表就是全部条款。`/handoff-zh` 买到的是 **portability**：一份能随行移动的文件。如果没有东西在移动，你就不需要它。
 
 **4. 这个 task 能否 AFK 完成？** 它的 scope 是否足够紧，能在你离开键盘、不做任何 steering 的情况下运行？如果是，就把它发给 **subagent**，让这个 session 保持原样。自动化 review 是标准场景：agent 读 diff 并报告，期间不需要你。
 
@@ -46,7 +46,7 @@
 | 来源                              | 信息量 | 噪音 | 回旋余地 |
 | --------------------------------- | ----------- | ----- | ------------ |
 | 一手（Continue）                  | 完整    | 很多  | 很小       |
-| 二手（`/compact`、`/handoff`）     | 有损    | 较少  | 很多       |
+| 二手（`/compact`、`/handoff-zh`）     | 有损    | 较少  | 很多       |
 
 这就是为什么问题 1 排在最前。只有留在原地比省下更多时，你才付 lossiness 的代价。
 

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 把计划、规格说明（spec）或当前对话拆成一组 **实现任务**（英文原文为 ticket）。每项任务都是一个可独立交付和验证的垂直切片，并标明开始之前必须完成的前置任务。
 
-项目应已配置 issue tracker 和 triage 标签；如果还没有，请让用户运行 `/setup-matt-pocock-skills`。
+项目应已配置 issue tracker 和 triage 标签；如果还没有，请让用户运行 `/setup-matt-pocock-skills-zh`。
 
 ## 流程
 
@@ -57,7 +57,7 @@ disable-model-invocation: true
 
 ### 5. 把任务发布到已配置的 tracker
 
-发布已批准的任务。具体方式取决于 `/setup-matt-pocock-skills` 配置的 tracker；任务内容相同，只有前置依赖的记录方式不同：
+发布已批准的任务。具体方式取决于 `/setup-matt-pocock-skills-zh` 配置的 tracker；任务内容相同，只有前置依赖的记录方式不同：
 
 - **本地文件** → 在 `.scratch/<feature-slug>/issues/<NN>-<slug>.md` 下每项任务写一个文件，按依赖顺序（前置任务优先）从 `01` 编号。在 “Blocked by” 中列出前置任务的编号和标题。使用下面的单任务模板；每个文件只放一项任务，绝不合并成一个文件。
 - **真实 issue tracker（GitHub、Linear 等）** → 按依赖顺序（前置任务优先）为每项任务发布一个 issue，让依赖关系能引用真实标识符。平台支持时使用原生依赖关系，否则把前置 issue 写进该任务的 “Blocked by”。如果来源是一个已存在的 issue，把每项任务挂为它的 sub-issue（操作见 tracker 文档）。除非另有指示，应用 `ready-for-agent` triage 标签，表示 agent 可以认领这些任务。

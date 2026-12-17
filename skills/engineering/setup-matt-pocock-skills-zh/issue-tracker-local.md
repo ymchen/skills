@@ -20,7 +20,7 @@
 
 ## Wayfinding 操作
 
-供 `/wayfinder` 使用。**map** 是一个文件，每个 ticket 对应一个 **child** 文件。
+供 `/wayfinder-zh` 使用。**map** 是一个文件，每个 ticket 对应一个 **child** 文件。
 
 - **Map**: `.scratch/<effort>/map.md`（Notes / Decisions-so-far / Fog body）。
 - **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`，从 `01` 开始编号，body 中是问题。`Type:` 行记录 ticket 类型（`research`/`prototype`/`grilling`/`task`）；`Status:` 行记录 `claimed`/`resolved`。

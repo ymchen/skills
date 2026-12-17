@@ -1,7 +1,5 @@
 # 给真正工程师用的 Skills（简体中文版）
 
-[![skills.sh](https://skills.sh/b/ymchen/skills)](https://skills.sh/ymchen/skills)
-
 [Matt Pocock](https://github.com/mattpocock) 的 [`mattpocock/skills`](https://github.com/mattpocock/skills) 的第三方简体中文译本，非官方仓库。这些 agent skills 是他每天用于真实工程工作的，不是 vibe coding：小、易改、可组合，适用于任何模型。
 
 本仓库为每个 skill 维护一份并行的 `-zh` 简体中文译文（共 39 个）：`skills/<bucket>/<name>/` 是上游英文原文，`skills/<bucket>/<name>-zh/` 是对应的中文译文。中文 skill 的目录名和 frontmatter `name` 都以 `-zh` 结尾，调用时也要带后缀，例如 `/grill-with-docs-zh`。
@@ -53,7 +51,7 @@ skills.sh 与 plugin 方式每个 agent 只选其一：两种都装会让每个 
 
 ### 安装（30 秒 setup）
 
-Plugin 会自我更新；[skills.sh](https://skills.sh/ymchen/skills) 把可编辑文件复制进你的项目，更新由你手动完成。每个 agent 只选一种方式：两种都装会让每个 skill 被安装两次。
+Plugin 会自我更新；skills.sh 把可编辑文件复制进你的项目，更新由你手动完成。每个 agent 只选一种方式：两种都装会让每个 skill 被安装两次。
 
 #### 1. 获取 skills
 

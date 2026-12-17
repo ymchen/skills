@@ -1,12 +1,12 @@
 ---
 name: implement-spec-zh
-description: "在代码中实现 /to-spec 和 /to-tickets 的产出。"
+description: "在代码中实现 /to-spec-zh 和 /to-tickets-zh 的产出。"
 disable-model-invocation: true
 ---
 
 你已经获得一份 spec。这份 spec 应该有与之关联的 tickets，说明如何实现它。
 
-Issue tracker 应当已经提供给你。如果没有，就告诉用户运行 `/setup-matt-pocock-skills`。
+Issue tracker 应当已经提供给你。如果没有，就告诉用户运行 `/setup-matt-pocock-skills-zh`。
 
 目标是在单个 **integration branch** 上实现整个 spec，并按 issue tracker 关闭工作的方式解决每一个 ticket。
 

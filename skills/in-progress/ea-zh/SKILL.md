@@ -20,8 +20,8 @@ disable-model-invocation: true
 
 有些你委派的流程位于其他 skill 中，就安装在本 skill 旁边。要运行其中一个，请按下面给出的路径（相对于本 skill 所在目录）读取它的 `SKILL.md`，并跟着它做。
 
-- **Retro**（`../retro/SKILL.md`）：对你的 subagent 的 session 大约每五个做一次 retro，也包括一次 `implement-spec` 运行所派发的那些。先挑出过问题的那几个。代替 retro 的最后一步：由你自己决定哪些候选项值得推进，然后去推进它们。
-- **大块工作**：用 `../to-spec/SKILL.md` 写一份 spec，用 `../to-tickets/SKILL.md` 把它拆成实现任务（ticket），把两者都发布到 issue tracker，再用 `../implement-spec/SKILL.md` 实现它们。
+- **Retro**（`../retro-zh/SKILL.md`）：对你的 subagent 的 session 大约每五个做一次 retro，也包括一次 `implement-spec` 运行所派发的那些。先挑出过问题的那几个。代替 retro 的最后一步：由你自己决定哪些候选项值得推进，然后去推进它们。
+- **大块工作**：用 `../to-spec-zh/SKILL.md` 写一份 spec，用 `../to-tickets-zh/SKILL.md` 把它拆成实现任务（ticket），把两者都发布到 issue tracker，再用 `../implement-spec-zh/SKILL.md` 实现它们。
 
 ## 记住
 
