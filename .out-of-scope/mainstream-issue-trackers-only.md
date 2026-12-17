@@ -1,23 +1,23 @@
-# Issue tracker integrations: GitHub, GitLab and local markdown only
+# Issue tracker 集成：只支持 GitHub、GitLab 与本地 markdown
 
-`setup-matt-pocock-skills` offers first-class support for exactly three issue trackers, one per seed template in `skills/engineering/setup-matt-pocock-skills/`:
+`setup-matt-pocock-skills` 只为一流支持三种 issue tracker，对应 `skills/engineering/setup-matt-pocock-skills/` 里的三份种子模板：
 
-- **GitHub** (`issue-tracker-github.md`, via `gh`)
-- **GitLab** (`issue-tracker-gitlab.md`, via `glab`)
-- **Local markdown** (`issue-tracker-local.md`, files under `.scratch/`)
+- **GitHub**（`issue-tracker-github.md`，通过 `gh`）
+- **GitLab**（`issue-tracker-gitlab.md`，通过 `glab`）
+- **本地 markdown**（`issue-tracker-local.md`，文件放在 `.scratch/` 下）
 
-Requests to add a first-class backend for any other tracker are out of scope. That includes Jira, Linear, Azure DevOps, Trello, YouTrack, and new agent-focused trackers.
+为其他任何 tracker 增加一流后端，超出范围。包括 Jira、Linear、Azure DevOps、Trello、YouTrack，以及新的面向 agent 的 tracker。
 
-## Why this is out of scope
+## 为什么超出范围
 
-Every issue-tracker backend hard-codes a CLI shape into the skills (commands, flags, output parsing). Each new backend is permanent maintenance surface, because it has to keep working as the tool's CLI evolves, and it has to keep being tested against `/to-spec`, `/to-tickets`, `/triage`, and friends. I use GitHub, so that's the backend I can actually keep correct. GitLab is close enough in shape to ride along, and local markdown needs no CLI at all.
+每个 issue tracker 后端都会把某种 CLI 形态硬编码进 skill（命令、参数、输出解析）。每个新后端都是永久的维护面：它必须随工具 CLI 的演进一直能用，必须一直对着 `/to-spec`、`/to-tickets`、`/triage` 等等做测试。我用 GitHub，所以那是我真能维持正确的后端。GitLab 形态接近，可以顺带搭上，而本地 markdown 完全不需要 CLI。
 
-Popularity doesn't change this. Jira is widely used and has an official CLI (`acli`), and it still isn't getting a template: it's a backend I don't run, with its own link semantics, workflow states and CLI quirks to keep tested. The cost lands on me whether or not the tool is mainstream.
+流行度不改变这一点。Jira 用得广、也有官方 CLI（`acli`），它依然拿不到模板：那是一个我不跑的后端，有它自己的链接语义、工作流状态和 CLI 怪癖要一直测。成本落在我身上，跟这个工具是否主流无关。
 
-Every other tracker goes through the **Other** option in `/setup-matt-pocock-skills`: you describe your workflow in a paragraph and the skill records it as prose in `docs/agents/issue-tracker.md`. That file is yours. If you've refined a Jira or Linear workflow that works, keep it in your own repo or publish it, and point the setup at it.
+其他所有 tracker 都走 `/setup-matt-pocock-skills` 里的 **Other** 选项：你用一段话描述自己的工作流，skill 把它以散文形式记进 `docs/agents/issue-tracker.md`。那个文件归你。如果你打磨出了一套能用的 Jira 或 Linear 工作流，放进你自己的仓库或发布出去，再让 setup 指向它。
 
-## Prior requests
+## 以往请求
 
-- #99: "Add dex as an issue tracker backend" (dex was ~3 months old and ~300 stars at the time of the request)
-- #258: "Add Jira as first-class issue tracker via Rovo MCP"
-- #1137: "Add Jira as a first-class issue tracker, via Atlassian's official CLI (`acli`)"
+- #99：「把 dex 加为 issue tracker 后端」（提出请求时 dex 大约三个月大、约 300 星）
+- #258：「通过 Rovo MCP 把 Jira 加为一流 issue tracker」
+- #1137：「通过 Atlassian 官方 CLI（`acli`）把 Jira 加为一流 issue tracker」

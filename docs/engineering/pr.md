@@ -1,79 +1,79 @@
-## What it does
+## 它做什么
 
-`pr` defines the shape of a pull request body: a **Summary** that shows the change, **Evidence** that it works, and a **Merge Danger** call on how risky it is to land. It is a format reference, not a workflow. It does not push a branch, open the PR, or decide what goes into it. It tells the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) what the body should look like when it writes one.
+`pr` 定义 pull request 正文的形状：展示改动的 **Summary**、证明它确实有效的 **Evidence**，以及一个关于落地风险有多大的 **Merge Danger** 判断。它是一份格式参考，不是工作流。它不 push 分支、不创建 PR，也不决定 PR 里放什么。它告诉 [agent](https://www.aihero.dev/ai-coding-dictionary/agent)，写正文时正文应该长什么样。
 
-The summary is a visual, not a paragraph. A default PR body describes the diff in prose. This one picks the **smallest view** that makes the key point clear (pseudocode, a call tree, a component tree, a file tree, a Mermaid diagram, or a shaped diff) and keeps the words around it brief. The reviewer already has the diff open, so the body shows them its shape before they read it.
+Summary 是视觉化的，不是一段话。默认的 PR 正文用散文描述 diff。这一份会选出能把关键点说清楚的**最小视图**（伪代码、调用树、组件树、文件树、Mermaid 图，或 shaped diff），并让它周围的文字保持简短。评审者已经打开了 diff，所以正文要让他们在读之前先看到它的形状。
 
-## When to reach for it
+## 何时使用
 
-Type `/pr`, or the agent reaches for it automatically whenever it is writing a PR body.
+输入 `/pr`，或者 agent 在写 PR 正文时会自动使用它。
 
-| Your situation | Reach for |
+| 你的情况 | 该用 |
 | --- | --- |
-| A branch is ready and needs a body a reviewer can scan | `pr` |
-| The code is written but nobody has reviewed it yet | [code-review](https://aihero.dev/skills-code-review) first, then `pr` |
-| The PR is open and review comments are coming back | Nothing in this set yet; `pr` only writes the body |
+| 分支已就绪，需要一份评审者能快速扫读的正文 | `pr` |
+| 代码写好了，但还没有人评审过 | 先用 [code-review](https://aihero.dev/skills-code-review)，再用 `pr` |
+| PR 已打开，评审意见正陆续回来 | 这一组里还没有；`pr` 只写正文 |
 
-## The template
+## 模板
 
-Three sections, in this order:
+三个部分，按这个顺序：
 
-- **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
-- **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
-- **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness.
+- **Summary**：一个或多个小图，每个放在它所支撑的简短文字旁边。用一个，有时用几个，很少全部都用。只保留评审者需要的调用、文件、props 和边界。
+- **Evidence**：before 和 after。当改动是视觉性的，而且 [environment](https://www.aihero.dev/ai-coding-dictionary/environment) 能截图时，截图是最强的证据。否则，就用那个之前失败、现在通过的确切测试（写成伪代码），或者变化了的控制台输出。
+- **Merge Danger**：改动是一扇**单向门**还是一扇**双向门**，以及它的**爆炸半径**。双向门逆转成本低；单向门（破坏性迁移、公共 API 移除、难以逆转的决策）则不是。爆炸半径会点明如果改动出错，哪些东西可能坏：布局偏移、API 的消费者、移动端响应性。
 
-The door call is the leading idea. It changes "is this safe to merge?" from a gut feeling into a stated claim the reviewer can disagree with. It also tells them where to spend their [human review](https://www.aihero.dev/ai-coding-dictionary/human-review). Skim a two-way door with a small blast radius, and read a one-way door slowly.
+对门的判断是核心观点。它把 “这次合并安全吗？” 从一种直觉，变成评审者可以提出异议的明确论断。它还告诉评审者该把 [human review](https://www.aihero.dev/ai-coding-dictionary/human-review) 花在哪里。爆炸半径小的双向门快速扫过，单向门则慢慢读。
 
-## Common questions
+## 常见问题
 
-**Can I trust the agent's own door call?**
+**我可以相信 agent 自己做的门的判断吗？**
 
-Not blindly, and that is the point of stating it. The agent that wrote the change is the one grading it, so be most suspicious when it says "two-way, small blast radius". The diff also often hides whether a change can be reversed. As one user put it, "rolling back a commit won't unsend a batch of emails", and a flagged rollout stays two-way only until the first write lands in the new format. The skill gives the agent a definition (destructive actions and hard-to-reverse decisions are one-way), not a checklist, so check the Merge Danger line most carefully. Two things help: make sure the agent has the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) or [spec](https://www.aihero.dev/ai-coding-dictionary/spec) in front of it, not just the diff, and write down the changes your repo always treats as one-way (schema migrations, anything that ships outward or deletes) where the agent will read them before it makes the call.
+不能盲信，而把它写出来正是为了这一点。写了这个改动的 agent，就是给它打分的那一个，所以当它说 “双向门，爆炸半径小” 时，你要最警惕。diff 也常常掩盖一个改动是否可逆。正如一位用户所说：“回滚一个 commit 并不能撤回已经发出的一批邮件”；一个加了 flag 的上线，也只在新格式的第一次写入落地之前才算双向门。这个 skill 给 agent 的是一条定义（破坏性操作和难以逆转的决策属于单向门），而不是清单，所以请最仔细地看 Merge Danger 那一行。有两件事有帮助：确保 agent 眼前有[任务（ticket）](https://www.aihero.dev/ai-coding-dictionary/ticket)或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)，而不只是 diff；并把你的 repo 一向当作单向门的改动（schema 迁移、任何向外发布或删除的东西）写在 agent 做判断之前会读到的地方。
 
-**Does it open the PR for me?**
+**它会替我创建 PR 吗？**
 
-No. `pr` covers only the body. [implement](https://aihero.dev/skills-implement) ends by committing to the current branch. Requests for a skill or option that opens the PR (a `/to-pr`, or `implement` opening a PR instead of committing) are still open proposals. One user's workaround is a one-sentence local override of `implement` that tells it to open a PR. [implement-spec](https://aihero.dev/skills-implement-spec) is the exception: it opens a draft PR when your issue tracker closes work through PRs or when you ask for one. Because `pr` is model-invoked, the agent uses this shape for the body whenever you ask it to open a PR.
+不会。`pr` 只负责正文。[implement](https://aihero.dev/skills-implement) 最后会 commit 到当前分支。想要一个能打开 PR 的 skill 或选项（比如一个 `/to-pr`，或者让 `implement` 打开 PR 而不是 commit）的请求，目前仍是开放的提议。一位用户的变通方法是在本地给 `implement` 加一句覆盖指令，让它打开 PR。[implement-spec](https://aihero.dev/skills-implement-spec) 是例外：当你的 issue tracker 通过 PR 关闭工作，或者你主动要求时，它会打开一个 draft PR。因为 `pr` 是 model-invoked 的，所以你让它打开 PR 时，agent 会用这种形状写正文。
 
-**Won't it just produce another wall of text and diagrams?**
+**它会不会只是又造出一大堆文字和图表？**
 
-The skill is designed to prevent that, but it can still happen. Users' complaint about agent PR bodies is consistent: "a long summary but all I need to know is what changed, how it was verified, what could break, and whether it's safe to merge." The skill tells the agent to skip preambles, keep prose brief, and pick the smallest view, usually one visual and rarely all of them. If you still get a stack of diagrams, the agent has ignored that. If the body is huge because the diff is huge, the problem is the size of the PR, and `pr` will not split it for you.
+这个 skill 的设计就是为了防止这种情况，但它仍然可能发生。用户对 agent 写的 PR 正文的抱怨如出一辙：“摘要很长，可我只想知道改了什么、怎么验证的、什么可能坏、合起来安不安全。”这个 skill 会告诉 agent 跳过开场白、文字保持简短，并选择最小视图，通常只用一个图，很少全部都用。如果你还是拿到一摞图表，那就是 agent 无视了这些要求。如果正文大是因为 diff 大，那问题出在 PR 的大小上，`pr` 不会替你拆分。
 
-**My repo already has a PR template. Which one wins?**
+**我的 repo 已经有 PR 模板了。以哪一个为准？**
 
-Neither, by default. `pr` has its own template and does not look for `.github/pull_request_template.md` or anything like it. Several users asked for the skill to use the repo's template. If you do nothing, the agent has two competing instructions for the same document. Settle it in your repo's agent docs, for example by filling the repo template and putting Summary, Evidence and Merge Danger under it.
+默认情况下，哪个都不算。`pr` 有自己的模板，不会去找 `.github/pull_request_template.md` 或类似的文件。有几位用户请求让这个 skill 使用 repo 的模板。如果你什么都不做，agent 对同一份文档会有两套互相冲突的指令。在你 repo 的 agent 文档里把它定下来，例如填写 repo 的模板，然后把 Summary、Evidence 和 Merge Danger 放在它下面。
 
-**Is the output HTML? Why doesn't the Mermaid diagram render?**
+**输出是 HTML 吗？为什么 Mermaid 图渲染不出来？**
 
-The output is a markdown PR body, not an HTML page. GitHub and GitLab render Mermaid blocks in a PR description, but a terminal does not, so the diagram looks like raw text while the agent is still showing it to you locally. Users on CLI harnesses have worked around that with an ASCII Mermaid renderer or by having the agent attach an HTML version to the PR. Mermaid is one of six views. A call tree, file tree or shaped diff reads the same everywhere.
+输出是一份 markdown 的 PR 正文，不是 HTML 页面。GitHub 和 GitLab 会在 PR 描述里渲染 Mermaid 代码块，但终端不会，所以当 agent 在本地展示给你时，图看起来就是原始文本。用 CLI harness 的用户用 ASCII Mermaid 渲染器，或者让 agent 把 HTML 版本附到 PR 上，以此绕过这个问题。Mermaid 是六种视图之一。调用树、文件树或 shaped diff，在哪里读起来都一样。
 
-**Can it sort through the review comments that come back?**
+**它能整理回来的评审评论吗？**
 
-No. It writes the body and stops. Users have asked more than once for a way to triage comments from other developers or review bots (which are worth acting on, which are non-issues). This skill does not do that.
+不能。它写完正文就停下。用户不止一次想要一种办法来 triage 来自其他开发者或 review bot 的评论（哪些值得处理，哪些不成问题）。这个 skill 不做这件事。
 
-**Does it keep the body up to date as the PR changes?**
+**PR 变化时，它会保持正文最新吗？**
 
-No. It writes the body at one point in time, and a PR that changes under review leaves that body stale. Ask the agent to rewrite the body after a large change. The agent is writing a PR body again, so it uses the same shape.
+不会。它只在某个时间点写一次正文，PR 在评审中发生变化后，这份正文就过时了。大改动之后，请让 agent 重写正文。agent 又是在写 PR 正文，所以它还会用同样的形状。
 
-**My change has no UI. What goes in Evidence?**
+**我的改动没有 UI。Evidence 里写什么？**
 
-Everything except the screenshot. The screenshot is the strongest evidence only when the change is visual. For a migration, a background job or a refactor, the evidence is the exact test that failed before and passes now, or the console output that changed. "Tests are green" on its own is a claim, not a before and after.
+除了截图以外的所有东西。只有改动是视觉性的时候，截图才是最强的证据。对于迁移、后台任务或重构，证据是那个之前失败、现在通过的确切测试，或者变化了的控制台输出。单说 “测试都绿了” 只是一个说法，不是 before 和 after。
 
-**Can it mark the body as written by an LLM?**
+**它能把正文标注成由 LLM 写的吗？**
 
-Not by itself. One user's approach is a standing instruction in the repo's agent docs that every issue, comment, and PR the agent writes ends with a disclosure line. That rule belongs in the repo, where it covers everything the agent posts, rather than in a template for one kind of document.
+单靠它自己不行。一位用户的做法是在 repo 的 agent 文档里写一条长期指令，要求 agent 写的每个 issue、评论和 PR 都以一行披露结尾。那条规则属于 repo，能覆盖 agent 发布的所有东西，而不该写在只针对一种文档的模板里。
 
-## It's working if
+## 它正常工作的标志
 
-- You can tell what the PR changes from the Summary visual alone, before opening the diff.
-- The body has no preamble: it starts at the Summary heading.
-- The Evidence section shows a before and an after, not a claim that tests pass.
-- Every PR states a door and a blast radius, and the one-way doors are the ones you slow down on.
+- 不用打开 diff，光看 Summary 的图就能知道这个 PR 改了什么。
+- 正文没有开场白：直接以 Summary 标题开头。
+- Evidence 部分展示了 before 和 after，而不是一句测试通过的说法。
+- 每个 PR 都写明门的类型和爆炸半径，而你会慢下来读的就是那些单向门。
 
-## Where it fits
+## 它在整体中的位置
 
-`pr` comes between review and retro when the build ships as a pull request: `to-spec → to-tickets → implement → code-review → pr → retro`. It is model-invoked, so it also fires on its own any time the agent writes a PR body outside that chain.
+当构建以 pull request 的形式交付时，`pr` 位于 review 和 retro 之间：`to-spec → to-tickets → implement → code-review → pr → retro`。它是 model-invoked 的，所以 agent 在那条链之外写 PR 正文时，它也会自行触发。
 
-- [code-review](https://aihero.dev/skills-code-review) runs before it, because a PR body should describe a diff that has already been reviewed.
-- [implement](https://aihero.dev/skills-implement) produces the commits the body describes.
+- [code-review](https://aihero.dev/skills-code-review) 在它之前运行，因为 PR 正文应该描述一个已经评审过的 diff。
+- [implement](https://aihero.dev/skills-implement) 生成正文所描述的 commit。
 
-[ask-matt](https://aihero.dev/skills-ask-matt) routes across the whole set when you are unsure which skill the situation wants.
+当你不确定这种情况该用哪个 skill 时，[ask-matt](https://aihero.dev/skills-ask-matt) 会在整个集合里为你指路。

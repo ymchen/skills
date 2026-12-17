@@ -1,97 +1,97 @@
-## What it does
+## 它做什么
 
-`teach` turns the directory you run it in into a standing teaching workspace and teaches you one topic across many [sessions](https://www.aihero.dev/ai-coding-dictionary/session), in short self-contained HTML lessons.
+`teach` 会把你运行它的目录变成一个常驻的教学工作区，用简短、自包含的 HTML 课程，跨多个 [session](https://www.aihero.dev/ai-coding-dictionary/session) 教你一个主题。
 
-It does not teach from what the [model](https://www.aihero.dev/ai-coding-dictionary/model) already knows. It treats [parametric knowledge](https://www.aihero.dev/ai-coding-dictionary/parametric-knowledge) as untrusted. Before it teaches, it finds high-trust resources, records them in `RESOURCES.md`, and cites them inside every lesson. It is also [stateful](https://www.aihero.dev/ai-coding-dictionary/stateful). The mission, the resources, the lessons and the record of what you have learned all live as files in the directory, so the next session continues from those files, not from what is left of the last conversation.
+它不教 [模型](https://www.aihero.dev/ai-coding-dictionary/model) 已经知道的东西。它把 [参数化知识](https://www.aihero.dev/ai-coding-dictionary/parametric-knowledge) 当作不可信的内容。在开始教之前，它会找到高可信度的资源，把它们记在 `RESOURCES.md` 里，并在每一课中引用。它也是[有状态的](https://www.aihero.dev/ai-coding-dictionary/stateful)。使命、资源、课程以及你所学内容的记录都以文件形式存放在这个目录里，所以下一个 session 从这些文件继续，而不是从上次对话剩下的内容继续。
 
-## When to reach for it
+## 何时使用
 
-You invoke this by typing `/teach`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
+你输入 `/teach` 来调用它；[agent](https://www.aihero.dev/ai-coding-dictionary/agent) 不会自己主动用它。
 
-Reach for it when the learning is the project: a language, a framework, a codebase you have just joined, yoga, shaders, a certification. It is not the tool for one explanation in passing.
+当学习本身就是这个项目时，就该用它：一门语言、一个框架、一个你刚加入的代码库、瑜伽、着色器、一项认证。它不是用来顺口解释一个想法的工具。
 
-| What you want | What to reach for |
+| 你想要 | 该用 |
 | --- | --- |
-| To learn a topic over weeks, with sessions that accumulate | `teach` |
-| One idea explained inside the session you are already in | Just ask, in that session |
-| The agent's last message re-pitched because it didn't land | [wait-what](https://aihero.dev/skills-wait-what) |
-| To sharpen thinking you already have, rather than acquire new material | [grill-me](https://aihero.dev/skills-grill-me) |
-| A background agent to read [primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source) and leave you a cited document | [research](https://aihero.dev/skills-research) |
-| To learn something that came up mid-grilling, without derailing the [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) | [handoff](https://aihero.dev/skills-handoff) out to a teaching workspace, then `teach` there |
+| 用几周时间学一个主题，让 session 不断积累 | `teach` |
+| 在已经所在的 session 里解释一个想法 | 就在那个 session 里直接问 |
+| agent 最后一条消息没讲明白，需要重新讲一遍 | [wait-what](https://aihero.dev/skills-wait-what) |
+| 打磨你已有的思考，而不是获取新材料 | [grill-me](https://aihero.dev/skills-grill-me) |
+| 一个后台 agent 读一读 [一手来源](https://www.aihero.dev/ai-coding-dictionary/primary-source)，给你留下一份带引用的文档 | [research](https://aihero.dev/skills-research) |
+| grilling 途中冒出一件想学的东西，又不想打断 [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) | 用 [handoff](https://aihero.dev/skills-handoff) 转到教学工作区，在那里 `teach` |
 
-## Prerequisites
+## 前置条件
 
-`teach` builds a directory rather than producing a file, and the skill assumes one mission per workspace, so run it somewhere you are happy to give over to a single topic. Keep it out of the project you are working in. A separate repo is the best home, better than a global `~/.learnings/` folder or the working project itself. A dedicated repo also lets you commit the lessons, which is how teams have shared them.
+`teach` 构建的是一个目录，而不是产出一个文件，而且这个 skill 假设每个工作区只有一个使命，所以要在一个你乐意让它独占一个主题的地方运行它。不要把它放在你正在工作的项目里。一个独立的 repo 是最好的归宿，比全局的 `~/.learnings/` 文件夹或者当前工作项目本身都好。专门的 repo 还能让你提交这些课程，很多团队就是这样分享它们的。
 
-What accumulates in that directory:
+这个目录里会积累这些内容：
 
-| Path | What it holds |
+| 路径 | 存放内容 |
 | --- | --- |
-| `MISSION.md` | Why you are learning this. Every other file depends on it. If it is missing, the first thing `teach` does is interview you until it isn't |
-| `RESOURCES.md` | The vetted sources it teaches from, split into Knowledge and Wisdom (communities) |
-| `lessons/*.html` | The numbered lessons: the primary unit of teaching |
-| `reference/*.html` | Compressed cheat-sheets, algorithms, glossaries: the documents you return to |
-| `learning-records/*.md` | ADR-style notes on what you have demonstrably learned, used to decide what to teach next |
-| `assets/*` | Reusable components, starting with a shared stylesheet, so the lessons look like one course |
-| `NOTES.md` | Your stated teaching preferences |
+| `MISSION.md` | 你为什么学这个。其他所有文件都依赖它。如果它不存在，`teach` 做的第一件事就是访谈你，直到它出现 |
+| `RESOURCES.md` | 它教学所依据的、经过审核的来源，分为 Knowledge 和 Wisdom（社区） |
+| `lessons/*.html` | 带编号的课程：教学的基本单位 |
+| `reference/*.html` | 压缩后的速查表、算法、术语表：你会反复回来看的文档 |
+| `learning-records/*.md` | ADR 风格的笔记，记录你已明确展示掌握的内容，用来决定下一课教什么 |
+| `assets/*` | 可复用的组件，从共享样式表开始，让课程看起来像同一门课 |
+| `NOTES.md` | 你明确说过的教学偏好 |
 
-All of it lands in the directory you ran `/teach` in.
+所有这些都会落在你运行 `/teach` 的那个目录里。
 
-## Storage strength, not fluency
+## 存储强度，不是流畅感
 
-The word to think with is **storage strength**: long-term retention, as opposed to **fluency**, the in-the-moment recall that feels like mastery while you are reading and is gone a week later. `teach` builds the former through desirable difficulty: retrieval practice, spacing, interleaving. Knowledge comes first. At that stage difficulty works against you, because it uses up the working memory you need to understand. Then `teach` drills the skill through a tight feedback loop, and at that stage difficulty is the tool.
+用来思考的词是 **存储强度（storage strength）**：长期保持，与之相对的是 **流畅感（fluency）**，也就是阅读当下那种感觉像已经掌握了的即时回忆，一周后就不见了。`teach` 通过合意困难（desirable difficulty）来构建前者：提取练习、间隔、交错。知识先来。在那个阶段，困难会跟你作对，因为它耗尽了你理解所需的工作记忆。然后 `teach` 用紧密的反馈循环来操练技能，到了那个阶段，困难才是工具。
 
-Two things decide what you get taught. The **mission** (the concrete real-world reason you want this) is the basis of every lesson. Without it the lessons become abstract and nothing decides what comes next. From the mission and the learning records, `teach` picks the next lesson inside your **zone of proximal development**: hard enough to take effort, but not so far ahead that you cannot learn it.
+有两样东西决定你会被教什么。**使命**（你想要它的具体现实理由）是每一课的基础。没有它，课程就变得抽象，也没有东西决定接下来教什么。根据使命和学习记录，`teach` 会在你的 **最近发展区** 里挑选下一课：难度足够大，需要付出努力，但又没有超前到你学不会的程度。
 
-Storage strength is also why the skill pushes back instead of agreeing. A question that needs **wisdom** (real-world judgement) gets an attempted answer and then a pointer to a community where you can test it. The skill does not let you skip a quiz. One user reported saying "thanks a lot" and being told the drill was not finished.
+存储强度也是这个 skill 会顶回去而不是顺着你的原因。一个需要 **智慧**（现实世界的判断）的问题，会得到一个尝试性的回答，然后被指向一个你可以自己去检验的社区。这个 skill 不会让你跳过测验。有用户报告说，自己说了句「thanks a lot」，然后被告知训练还没结束。
 
-## Lessons, references and components
+## 课程、参考文档与组件
 
-A **lesson** is one self-contained HTML file, short enough to finish in a sitting, tied to the mission, giving one tangible win. It cites its sources, recommends one primary source to go and read yourself, and links to sibling lessons and reference documents.
+**课程**是一个自包含的 HTML 文件，短到一次坐下来就能学完，和使命相连，带来一个实实在在的收获。它会引用自己的来源，推荐一份让你亲自去读的一手来源，并链接到同级的课程和参考文档。
 
-You rarely go back to a lesson, but you do go back to reference documents. So the short form of a lesson (the syntax table, the algorithm, the pose sequence, the glossary) belongs in `reference/`, not buried in the lesson that introduced it.
+你很少会回头去看一课，但你确实会回头查参考文档。所以课程的短形式（语法表、算法、姿势序列、术语表）属于 `reference/`，而不是埋在那节引入它的课程里。
 
-Lessons are built from **components** in `assets/`: stylesheets, quiz widgets, simulators, diagram helpers. Reuse is the default. The agent reads `assets/` before authoring a lesson and builds from what is there. It writes anything new that a second lesson could use as a component, not inline. The shared stylesheet is the first component in every workspace, and it makes the lessons look like one course instead of many unrelated pages.
+课程由 `assets/` 里的 **组件** 构成：样式表、测验小部件、模拟器、图表辅助工具。默认复用。agent 在编写一课之前会先读 `assets/`，并基于已有的东西来搭。凡是第二个课程也可能用得上的新东西，它会写成组件，而不是内联。共享样式表是每个工作区的第一个组件，它让这些课程看起来像同一门课，而不是许多互不相关的页面。
 
-## Common questions
+## 常见问题
 
-**Where does it put the files? Mine ended up in `~/.claude/skills`.**
-In the directory you ran `/teach` in ([#377](https://github.com/mattpocock/skills/issues/377)).
+**它把文件放在哪里？我的跑到了 `~/.claude/skills`。**
+就在你运行 `/teach` 的那个目录里（[#377](https://github.com/mattpocock/skills/issues/377)）。
 
-**Do I stay in one session, or start a new one per lesson?**
-All three approaches work: staying in the same session, re-invoking `/teach` in a new session, or opening a new session in the same folder. Each lesson is its own invocation. The course state lives in the folder, not in the conversation. Common practice is to open a fresh session in the workspace and say `/teach next lesson for <topic>`.
+**我是待在一个 session 里，还是每课开一个新 session？**
+三种做法都可行：留在同一个 session 里，在新 session 里重新调用 `/teach`，或者在同一文件夹里开一个新 session。每节课都是一次独立的调用。课程状态存在文件夹里，不在对话里。常见做法是在工作区里开一个新 session，然后说 `/teach next lesson for <topic>`。
 
-**How do I know it isn't teaching me something it made up?**
-You don't, on the skill's word alone. You read the primary sources. `teach` is not reliable enough to trust unchecked, and no skill built on an LLM is. The grounding (`RESOURCES.md`, citations in every lesson, one recommended primary source per lesson) makes it cheap to check a lesson. It does not remove the need to check. This failure has happened: one user learning a 2x2 Rubik's cube got made-up move sequences that don't solve it. In a case like that, check the model, the harness, the effort setting, and the source. Risk is highest in procedural domains with precise notation, and lowest where the output is immediately verifiable, like code you can run.
+**我怎么知道它不是在教我它自己编的东西？**
+光凭这个 skill 的话，你不能。你要去读一手来源。`teach` 不够可靠，不能不加核对就信任，任何建立在 LLM 上的 skill 都是如此。依据（`RESOURCES.md`、每节课里的引用、每节课推荐的一份一手来源）让核对一节课的成本很低。它并没有消除核对的必要。这种失败确实发生过：一位学 2x2 魔方的用户拿到了编出来的、根本解不开的移动序列。遇到这种情况，就检查模型、harness、effort 设置和来源。风险最高的是需要精确记号的过程性领域，最低的是输出可以立即验证的地方，比如你能运行的代码。
 
-**The correct quiz answer is always the first option.**
-Several people have confirmed this on Sonnet, Opus and GLM, and it is still unfixed. `SKILL.md` now requires every answer to be the same number of words. That removes a different clue (the correct answer used to be the only fully-reasoned one), but says nothing about position. One contributor tested an instruction-level fix for position, and the correct answer still landed in slot A 33 times out of 33 across nine lessons ([#335](https://github.com/mattpocock/skills/issues/335)). So the real fix is a quiz component in `assets/` that shuffles the answers, not better wording. Until that ships, ignore answer position. Your `assets/` directory is yours to change, so you can ask for a component that shuffles at render time as a local fix.
+**正确的测验答案永远是第一个选项。**
+有好几个人在 Sonnet、Opus 和 GLM 上确认了这一点，而且至今没有修复。`SKILL.md` 现在要求每个答案的词数相同。这消除了另一条线索（以前正确答案是唯一一个理由完整的选项），但对位置只字未提。一位贡献者试过在指令层面修正位置，结果九节课里正确答案仍然 33 次都落在 A 槽（[#335](https://github.com/mattpocock/skills/issues/335)）。所以真正的修复是 `assets/` 里一个会打乱答案顺序的测验组件，不是更好的措辞。在它发布之前，请忽略答案位置。你的 `assets/` 目录归你改，所以你可以要一个在渲染时打乱的组件作为本地修复。
 
-**It assumed I already knew things, and used terms it never defined.**
-This is the most common real complaint. There is no assessment step. `teach` infers your level from the mission and the learning records, and in session one there are no learning records. One user running it inside a wayfinder pipeline put it plainly: "It never did grilling to establish my starting point so it made lots of assumptions of what I already knew." Another reported lessons that used undefined jargon, and a lesson about their hardware that covered what the hardware could do but never said what it couldn't. Two things help: state your prior knowledge and your gaps in the first message, and correct the level out loud when a lesson misses, because the correction becomes a learning record and steers the next one. An explicit knowledge-assessment step is a standing feature request ([#725](https://github.com/mattpocock/skills/issues/725)), not shipped behaviour.
+**它假定我已经懂一些东西，还用了我从没见过定义的名词。**
+这是最常见的真实抱怨。没有评估步骤。`teach` 根据使命和学习记录推断你的水平，而在第一个 session 里没有任何学习记录。一位在 wayfinder 流程里使用它的用户说得很直白：「它从来没有做 grilling 来确定我的起点，所以它对我已经知道的东西做了很多假设。」另一位报告了使用未定义术语的课程，还有一节讲他们硬件的课，讲了硬件能做什么，却从没说它不能做什么。有两件事有帮助：在第一条消息里说明你的已有知识和空白；某一课没对上你的水平时，明确说出来，因为纠正会变成一条学习记录，引导下一课。显式的知识评估步骤是一个长期的功能请求（[#725](https://github.com/mattpocock/skills/issues/725)），不是已发布的行为。
 
-**Does it do spaced repetition, and does it know when to stop teaching?**
-No to the first, and not reliably to the second. The skill designs lessons around spacing and interleaving, but nothing schedules a review, and there is no Anki or calendar integration. Users ask for both often. A related gap is exit criteria. As one user put it, `teach` "is good at making the next lesson, but not as good at knowing when to stop and switch to review or real practice." If you want review or drilling instead of new material, ask for it; the skill will not propose the switch on its own.
+**它会做间隔重复吗？它知道什么时候该停止教学吗？**
+第一个问题：不会；第二个问题：不太可靠。这个 skill 围绕间隔和交错来设计课程，但没有任何东西来安排复习，也没有 Anki 或日历集成。用户经常提这两项。一个相关的缺口是退出标准。正如一位用户说的，`teach`「擅长做下一课，却不擅长知道什么时候该停下来，切换到复习或真正的练习。」如果你想要复习或操练而不是新材料，直接提出来；skill 不会主动提议切换。
 
-**Is it only useful for code?**
-No. Most reported use is outside coding: Korean, Japanese formal register, piano, guitar, board game design, OpenSCAD, film plots, Azure and CCNA certifications, university exams, and children of eight and ten getting printable books on escape rooms and fire salamanders. Nothing in the skill is specific to programming. Mission, resources, zone of proximal development and drill work the same way in any domain. Within code, users report the most value from getting oriented in an unfamiliar codebase or a new team's stack, more than from learning a language from scratch.
+**它只对代码有用吗？**
+不是。报告的大多数使用场景都在编程之外：韩语、日语敬语体、钢琴、吉他、桌游设计、OpenSCAD、电影情节、Azure 和 CCNA 认证、大学考试，还有八岁和十岁的孩子拿到关于密室逃脱和火蝾螈的可打印书本。这个 skill 里没有任何东西是专门针对编程的。使命、资源、最近发展区和操练在任何领域都照样管用。在编程领域内，用户报告价值最大的是摸清一个陌生的代码库或一个新团队的技术栈，而不是从零学一门语言。
 
-**Which model should I run it with?**
-There is no canonical answer, and the reported differences are large. Users report that higher [reasoning effort](https://www.aihero.dev/ai-coding-dictionary/effort) produces better lessons than the medium setting. One user ran the same skill through Copilot CLI with Codex and got a single 30-line HTML card where Claude Code produced a full lesson. It runs unmodified in Claude Cowork, if your organisation lets you add skills there. If the lessons come out thin, change model, [harness](https://www.aihero.dev/ai-coding-dictionary/harness) or effort before rewriting your prompt.
+**我该用哪个模型来跑它？**
+没有标准答案，而且报告出来的差异很大。有用户报告，较高的 [推理力度](https://www.aihero.dev/ai-coding-dictionary/effort) 比 medium 设置产出的课更好。一位用户通过 Copilot CLI 用 Codex 跑同一个 skill，只得到一张 30 行的 HTML 卡片，而 Claude Code 产出的是完整的一课。如果你的组织允许你在 Claude Cowork 里添加 skill，它在那里不修改也能跑。如果课程内容很单薄，先换模型、[harness](https://www.aihero.dev/ai-coding-dictionary/harness) 或 effort，再考虑重写你的 prompt。
 
-## It's working if
+## 它正常工作的标志
 
-- The first thing it does in an empty directory is interview you about why you want this, rather than produce a lesson.
-- `RESOURCES.md` fills up before the lessons do, and each lesson names one primary source worth reading yourself.
-- Claims in a lesson carry links out. A lesson with no citations is the skill teaching from memory.
-- A lesson takes one sitting and leaves you able to do one thing you couldn't before.
-- Opening a fresh session in the folder and saying "next lesson" continues the course instead of restarting it.
-- `learning-records/` grows, and lessons stop re-teaching what you have already demonstrated.
-- The lessons look like one course: they link the stylesheet in `assets/` rather than each carrying its own.
-- A question that needs judgement gets you pointed at a forum, subreddit or class, not just an answer.
+- 在一个空目录里，它做的第一件事是问你为什么想学这个，而不是产出一节课。
+- `RESOURCES.md` 会在课程之前先装满，而且每节课都点名一份值得你亲自去读的一手来源。
+- 课程里的说法都带有向外的链接。没有引用的课程，就是这个 skill 在凭记忆教学。
+- 一节课一次坐下来就能学完，并让你能做到一件以前做不到的事。
+- 在同一文件夹里开一个新的 session，说「next lesson」，课程会接着上，而不是从头开始。
+- `learning-records/` 会增长，课程会停止重教你已经展示过的内容。
+- 课程看起来像同一门课：它们都链接 `assets/` 里的样式表，而不是各自带一份。
+- 一个需要判断的问题，会让你被指向一个论坛、subreddit 或班级，而不只是一个答案。
 
-## Where it fits
+## 它在整体中的位置
 
-`teach` is a **reach-for-it-anytime standalone**. It is not a step in a build chain and shares no artifacts with the engineering flow; it works in its own directory for as long as you study the topic.
+`teach` 是一个 **随时可用的独立 skill**。它不是构建链里的一步，也和工程流程不共享任何产物；只要你还在学这个主题，它就在自己的目录里工作。
 
-Its one real neighbour is [handoff](https://aihero.dev/skills-handoff). Together they answer "what do I do if I'm being grilled about something I don't understand?" Don't stop the grilling to learn. `/handoff` to a teaching workspace, learn the topic there with `/teach`, then go back and continue where you left off. The nearby alternative is [research](https://aihero.dev/skills-research), for when what you want is a cited document rather than lessons and retention. When you are not sure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you over the whole set.
+它唯一真正的邻居是 [handoff](https://aihero.dev/skills-handoff)。两者合起来回答「我在 grilling 时碰到自己不懂的东西该怎么办？」。不要为了学它而停下 grilling。用 `/handoff` 转到教学工作区，在那里用 `/teach` 学这个主题，然后回去从你停下的地方接着来。附近的另一个选择是 [research](https://aihero.dev/skills-research)，适合你想要一份带引用的文档、而不是课程和记忆留存的时候。当你不确定哪个 skill 或哪条流程合适时，[ask-matt](https://aihero.dev/skills-ask-matt) 会在整个集合里为你指路。

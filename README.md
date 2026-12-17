@@ -31,11 +31,11 @@ skills.sh 与 plugin 方式每个 agent 只选其一：两种都装会让每个 
 
 术语约定见 [TRANSLATION-GLOSSARY.md](./TRANSLATION-GLOSSARY.md)，上游同步记录见 [SYNC.md](./SYNC.md)，逐文件译文清单见 [zh-manifest.json](./zh-manifest.json)。改完译文后运行 `node scripts/zh-check.mjs` 与 `node scripts/zh-status.mjs` 校验。
 
-`docs/` 下的文档页面与 `CONTRIBUTING.md`、`SCOPE.md` 等仓库文档目前仍是上游英文原文。
+`docs/` 下的文档页面（每个 skill 一页，发布在 aihero.dev）、`.agents/` 下的协作约定与 ADR、`CONTRIBUTING.md`、`SCOPE.md` 也都已译成中文；结构、章节顺序与链接规则与上游一致，指向本仓库的链接改用 `ymchen/skills`。
 
 ## 贡献
 
-欢迎通过 Issue 或 Pull Request 反馈译文问题。贡献流程见 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [SCOPE.md](./SCOPE.md)（均为英文）。
+欢迎通过 Issue 或 Pull Request 反馈译文问题。贡献流程见 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [SCOPE.md](./SCOPE.md)。
 
 ## 原版 README 翻译
 

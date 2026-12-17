@@ -1,13 +1,13 @@
-# When docs land relative to code
+# 文档相对于代码何时落地
 
-The skills don't decide when a `GLOSSARY.md` change or an ADR is committed relative to the code it describes. Requests to hold planned decisions back until the code lands, to give ADRs a proposed/accepted status with a promotion step, or to keep planned docs somewhere else until the work ships are out of scope.
+skill 不决定 `GLOSSARY.md` 的改动或一份 ADR 相对它所描述的代码该在何时提交。要求把计划中的决定压到代码落地之后再提交、给 ADR 加上 proposed/accepted 状态与升级步骤、或者在工作交付前把计划文档放在别处，这些都超出范围。
 
-## Why this is out of scope
+## 为什么超出范围
 
-This is the user's flow to manage, and teams handle it very differently. Some want an ADR on main before any code, so the decision is agreed and visible while the work is built. Others commit it with the branch that builds it, and others keep planning docs out of the repo entirely. Glossaries raise the same question. A rule in the skills would suit one of these flows and break the rest.
+这是用户自己管理的流程，各团队的处理方式差异极大。有人希望任何代码之前 ADR 就先上 main，让决定在工作推进期间就是已达成、可见的。有人把它和实现它的分支一起提交，还有人干脆把计划文档完全放在仓库之外。术语表引出的是同一个问题。在 skill 里写死一条规则，会适配其中一种流程、破坏其余所有流程。
 
-The skills write the docs. Where they're committed, and when, is up to you: your branching strategy, your review process, or your own `CLAUDE.md` / `AGENTS.md` can set the rule for your repo.
+skill 负责写文档。文档提交在哪里、什么时候提交，由你决定：你的分支策略、你的评审流程，或者你自己的 `CLAUDE.md` / `AGENTS.md`，都可以为你的仓库定这条规则。
 
-## Prior requests
+## 以往请求
 
-- #299: "grill-with-docs can write ADRs for unimplemented work, poisoning docs/adr/ as in-force context"
+- #299：「grill-with-docs 会为尚未实现的工作写 ADR，污染 docs/adr/ 作为现行上下文的语义」

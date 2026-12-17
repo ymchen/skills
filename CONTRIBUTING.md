@@ -1,25 +1,27 @@
-# Contributing
+# 贡献指南
 
-Every issue is judged against the bar in [`SCOPE.md`](./SCOPE.md). Read it first.
+每个 issue 都要按 [`SCOPE.md`](./SCOPE.md) 里的标准来判断，请先读它。
 
-## Where each request goes
+## 各类请求该去哪里
 
-| You have | Go to |
+| 你手上是 | 去哪里 |
 | --- | --- |
-| A bug in a skill | [Bug issue](https://github.com/ymchen/skills/issues/new?template=bug.yml) |
-| A change to an existing skill | [Idea or feedback issue](https://github.com/ymchen/skills/issues/new?template=idea.yml) |
-| A question, or "how do I...?" | [Discussions: Q&A](https://github.com/ymchen/skills/discussions/categories/q-a) |
-| An idea for a new skill, or a skill to donate | [Discussions: Ideas](https://github.com/ymchen/skills/discussions/categories/ideas) |
-| Support for another harness or issue tracker | [Discussions: Ideas](https://github.com/ymchen/skills/discussions/categories/ideas), after you read [`.out-of-scope/`](./.out-of-scope) |
+| 某个 skill 的 bug | [Bug issue](https://github.com/ymchen/skills/issues/new?template=bug.yml) |
+| 对现有 skill 的改动 | [Idea 或反馈 issue](https://github.com/ymchen/skills/issues/new?template=idea.yml) |
+| 一个问题，或「我要怎么做…？」 | [Discussions: Q&A](https://github.com/ymchen/skills/discussions/categories/q-a) |
+| 新 skill 的想法，或想捐一个 skill | [Discussions: Ideas](https://github.com/ymchen/skills/discussions/categories/ideas) |
+| 想要支持别的 harness 或 issue tracker | 先读 [`.out-of-scope/`](./.out-of-scope)，再到 [Discussions: Ideas](https://github.com/ymchen/skills/discussions/categories/ideas) |
 
-Pull requests are open to collaborators only, so describe the fix in an issue instead.
+Pull request 只对协作者开放，所以请用 issue 描述修复方案。
 
-## Issues written with AI
+本仓库是上游 [`mattpocock/skills`](https://github.com/mattpocock/skills) 的简体中文译本。译文本身的错误（错译、漏译、术语不一致、中文不自然）请直接开 issue，标明对应的文件路径。
 
-Agents are welcome to help, but you post the issue, so you own it:
+## 用 AI 写的 issue
 
-- **One problem per issue.** Several findings from one session are several issues, or none.
-- **Short.** If it does not fit on one screen, cut it.
-- **Repro first.** The steps that show the problem come before any analysis.
-- **No pasted specs.** No full proposals, plans, or rewritten `SKILL.md` files. Describe the problem; the fix is ours to design.
-- **Not your project's issues.** If your agent files the specs or tickets for your own project here, it has the wrong repo. Run `/setup-matt-pocock-skills-zh` in your project.
+欢迎 agent 帮忙，但 issue 是你发的，所以责任在你：
+
+- **一个 issue 只讲一个问题。** 一次会话里发现几件事，就开几个 issue，或者都不开。
+- **要短。** 一屏放不下就删。
+- **复现在前。** 展示问题的步骤放在任何分析之前。
+- **不要粘贴规格文档。** 不要贴完整方案、计划或重写过的 `SKILL.md`。描述问题就好，修复方案由我们设计。
+- **不要贴你自己项目里的 issue。** 如果你的 agent 把你自己项目的规格或任务发到这里，说明它找错仓库了。在你的项目里运行 `/setup-matt-pocock-skills-zh`。

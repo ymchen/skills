@@ -1,86 +1,86 @@
-## What it does
+## 它做什么
 
-`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and lands the whole thing in one run. The orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) hands each ticket to an implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) working in its own git worktree, merges each finished branch into a single **integration branch**, runs [code-review](https://aihero.dev/skills-code-review) over the result, and resolves the tickets.
+`implement-spec` 接收一份 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 及其 [任务（ticket）](https://www.aihero.dev/ai-coding-dictionary/ticket)，在一次运行中把整件事落地。负责编排的 [agent](https://www.aihero.dev/ai-coding-dictionary/agent) 把每个 ticket 交给一个在自己的 git worktree 中工作的 implementer [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent)，把每条完成的分支合并进同一条 **集成分支**，对结果运行 [code-review](https://aihero.dev/skills-code-review)，并把这些任务解决掉。
 
-It reads the tickets as a **task graph**, not a list. Blocking edges decide what can start, so at any moment there is a **frontier** of tickets whose blockers have all landed, and every ticket on the frontier runs at once. That is the difference from working the tickets one by one. The graph's shape sets the pace, not the tickets' order on the tracker.
+它把 ticket 读成一张**任务图**，而不是一份列表。前置依赖决定什么可以开始，所以任何时刻都有一个由前置任务已全部落地的 ticket 组成的**可开始任务集合（frontier）**，其中的每个 ticket 同时运行。这正是它与逐个处理 ticket 的区别。决定节奏的是图的形状，而不是 tracker 上 ticket 的顺序。
 
-## When to reach for it
+## 何时使用
 
-You invoke this by typing `/implement-spec`, and the agent won't reach for it on its own.
+你通过输入 `/implement-spec` 来调用它，agent 不会自行使用它。
 
-| Your situation | Reach for |
+| 你的情况 | 使用 |
 | --- | --- |
-| A spec, split into tickets with blocking edges, that you want landed in one run | `/implement-spec` |
-| One ticket at a time, in your own [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) between tickets | [implement](https://aihero.dev/skills-implement) |
-| A spec that isn't split into tickets yet | [to-tickets](https://aihero.dev/skills-to-tickets) first |
-| A small piece of work with no real graph to it | [implement](https://aihero.dev/skills-implement) directly |
+| 一份已拆成带前置依赖的 ticket、你想在一次运行里落地的 spec | `/implement-spec` |
+| 一次做一个 ticket，在你自己的[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)里，ticket 之间进行[清空](https://www.aihero.dev/ai-coding-dictionary/clearing) | [implement](https://aihero.dev/skills-implement) |
+| 还没拆成 ticket 的 spec | 先用 [to-tickets](https://aihero.dev/skills-to-tickets) |
+| 没有真正图形结构的小工作 | 直接 [implement](https://aihero.dev/skills-implement) |
 
-## Prerequisites
+## 前置条件
 
-- **An issue tracker.** The skill reads the tickets from, and resolves them on, the tracker [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configured. If none has been configured, it stops and tells you to run that first rather than guessing.
-- **Tickets with blocking edges**, as [to-tickets](https://aihero.dev/skills-to-tickets) writes them. Without edges the graph is flat and every ticket starts at once.
-- **A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that runs subagents in the background and gives each one a git worktree.** The skill exists to run tickets at the same time, so on a harness that runs subagents one at a time, it is only a slower `implement`.
+- **一个 issue tracker。** 这个 skill 从 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 配置好的 issue tracker 上读取 ticket，也在那里解决 ticket。如果还没有配置过，它会停下来，让你先运行那个 skill，而不是靠猜。
+- **带前置依赖的 ticket**，即 [to-tickets](https://aihero.dev/skills-to-tickets) 所写的那种。没有这些边，图就是平的，所有 ticket 都会同时开始。
+- **一个能在后台运行 subagent，并给每个 subagent 一个 git worktree 的 [harness](https://www.aihero.dev/ai-coding-dictionary/harness)。** 这个 skill 的存在就是为了同时运行 ticket，所以在一次只运行一个 subagent 的 harness 上，它只是一个更慢的 `implement`。
 
-## The integration branch
+## 集成分支
 
-Everything lands on one branch. Each implementer:
+所有东西都落到同一条分支上。每个 implementer：
 
-1. confirms its worktree is based on the integration branch before it starts,
-2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time,
-3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
+1. 开始前确认自己的 worktree 基于集成分支，
+2. 用 [tdd](https://aihero.dev/skills-tdd) 构建自己的 ticket，一个切片一个切片地做 red-green，
+3. 在报告完成前把集成分支的最新提交合并进自己的分支，这样把它落地就是一次 fast-forward。
 
-The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. At the end it rewrites the PR body, comments the code review's reports on the PR and marks it ready. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
+要不要有 pull request，完全由 tracker 决定。如果你的 tracker 通过 PR 关闭工作，或者你要求开一个，skill 会在第一次合并之后打开一个 draft PR。结束时，它会重写 PR 正文，把 code review 的报告评论到 PR 上，并把它标记为 ready。否则，这次运行就停在集成分支上，每个 ticket 都按你的 tracker 关闭工作的方式解决完毕；对本地 markdown tracker 来说，这可以完全离线地工作。
 
-Implementers talk to the orchestrator through [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
+implementer 通过 [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer)（spec、ticket、共享的探索笔记、早先的 commit）与编排者交流，而不是粘贴摘要。这让每个 subagent 的 prompt 保持简短，也在编排者的窗口里为图留出空间。
 
-## Common questions
+## 常见问题
 
-**How is this different from running `/implement` on each ticket myself?**
+**这和我自己对每个 ticket 运行 `/implement` 有什么不同？**
 
-This is the question the skill exists to answer. Before it shipped, people kept building their own versions, and one user described the need: they wanted "subagents implement the tickets" instead of having "to individually create new session and tell them to implement a ticket one by one, when a spec may contain over 5 tickets." With `implement` you are the dispatcher: one [session](https://www.aihero.dev/ai-coding-dictionary/session) per ticket, clearing in between, and keeping track yourself of which tickets are unblocked. `implement-spec` hands that job to one orchestrating session. The price is that you no longer read each ticket's work as it lands; you review the integration branch at the end. To start a run, clear the context and type `/implement-spec` with a pointer to the spec (an issue number or a file path). For a small change with no real graph, skip it and use `implement` directly.
+这正是这个 skill 存在要回答的问题。在它发布之前，人们不断自己造版本，一位用户这样描述需求：他们想要“由 subagent 来实现这些 ticket”，而不是“当一份 spec 可能包含 5 个以上 ticket 时，要逐个创建新 session 再让它们一个个实现 ticket”。用 `implement` 时你是调度员：每个 ticket 一个 [session](https://www.aihero.dev/ai-coding-dictionary/session)，中间清空，并且自己记住哪些 ticket 已经解除阻塞。`implement-spec` 把这项工作交给一个负责编排的 session。代价是你不再随着每个 ticket 落地就阅读它的工作，而是在最后审查集成分支。要开始一次运行，先清空上下文，再输入 `/implement-spec` 并指向那份 spec（一个 issue 编号或一个文件路径）。对于没有真正图形结构的小改动，跳过它，直接用 `implement`。
 
-**Does it need GitHub? I want it to stop at the branch.**
+**它需要 GitHub 吗？我想让它停在分支就结束。**
 
-No, not any more. One user who liked the in-progress version had exactly this complaint: "it creates a PR at the end, which requires an online repository like GitHub. I wish it could do the same work offline and stop at the branch where all the work is merged." The run now ends on the integration branch. A PR opens only when the configured tracker closes work through PRs or you ask for one, so on a local markdown tracker the run ends with every ticket resolved and the work merged on the branch.
+不需要了。一位喜欢 in-progress 版本的用户恰好抱怨过这一点：“它最后会创建一个 PR，而这需要像 GitHub 这样的在线仓库。我希望它也能离线完成同样的工作，并停在所有工作都已合并的分支上。”现在运行结束在集成分支上。只有配置好的 tracker 通过 PR 关闭工作，或者你明确要求时，才会开 PR，所以在本地 markdown tracker 上，运行结束时每个 ticket 都已解决，工作也已合并在分支上。
 
-**Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
+**它的 review 和修复循环跑了好几个小时，或者不断“修复”还没构建的 ticket。**
 
-Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
+当 `code-review` 在 skill 指定的那一个时点之外的任何地方运行时，这两件事都会发生。它拿代码与整份 spec 对比，所以只有在每个 ticket 都已落地之后才有意义。如果它跑到一半就运行，每个还没构建的 ticket 都会被读成失败。然后 agent 去构建那个 ticket，又触发另一轮 review。最后 skill 会运行一次 `code-review`，并把每条发现发给一个负责修复的 subagent，但它还没说修完之后何时停止。一位用户报告过一个含五个 ticket 的功能，“review 和修复循环花了大约四个小时”。如果你看到第二轮大范围 review 开始，就告诉它针对已修复的发现做聚焦检查然后停下。要预期第一轮 review 会找到真正的问题。这次运行的产出只是一份有待 review 完成的草稿，不是可以单独发布的成品。
 
-**Does it drive tdd like implement does?**
+**它会像 implement 那样驱动 tdd 吗？**
 
-It does now, though it didn't at first. Users running the in-progress version noticed that "the implementer subagents don't inherit the /tdd directive", so red-green stopped as soon as they scaled up from one ticket to a whole spec. Each implementer now builds its ticket with `tdd`. There is still no step where you agree seams interactively, as there is in an `implement` session, so name the seams in the spec or the tickets if you want them pinned.
+现在会了，虽然一开始并不会。运行 in-progress 版本的用户注意到“implementer subagent 不继承 /tdd 指令”，所以当他们从一个 ticket 放大到整份 spec 时，red-green 就停摆了。现在每个 implementer 都用 `tdd` 构建自己的 ticket。但仍没有像 `implement` 的 session 里那样，由你交互地确认 seam 的步骤，所以如果你想把 seam 定下来，就在 spec 或 ticket 里写明。
 
-**Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
+**两个并行运行的 implementer 撞上了同一个文件，或者给同一样东西起了不同的名字。**
 
-Worktrees don't remove collisions; they postpone them to merge time. A blocking edge written from ticket text is a guess about which files each ticket will touch, and two tickets on "different parts of the codebase" still share a message catalogue, a config registry, or a type. Each implementer sees only its own ticket and the shared notes, never the other's work in progress, so one user's web and mobile tickets added the same string as `blockedSince` and `blockedOn`. When two frontier tickets touch one shared file, either add a blocking edge between them so they run one after the other, or have the exploration notes fix the exact names each ticket adds.
+worktree 不会消除冲突；它只是把冲突推迟到合并时。根据 ticket 文本写下的一条前置依赖，是对每个 ticket 会碰哪些文件的猜测，而两个处在“代码库不同部分”的 ticket 仍然会共享一份消息目录、一个配置注册表或一个类型。每个 implementer 只看得见自己的 ticket 和共享笔记，永远看不到另一个正在进行的工作，所以一位用户的 web 和 mobile ticket 把同一个字符串分别写成了 `blockedSince` 和 `blockedOn`。当两个 frontier ticket 碰到同一个共享文件时，要么在它们之间加一条前置依赖，让它们一前一后运行，要么让探索笔记固定每个 ticket 新增的精确名称。
 
-**Blocked tickets never start, even after their blocker has merged.**
+**被阻塞的 ticket 永远不会开始，即使它的前置任务已经合并。**
 
-This is a known problem on GitHub. The tracker's blocked-by count only drops when a blocker *closes*, and tickets typically close when the PR merges, which is the end of the run. The tracker is the right source for the starting graph but a stale one mid-run. Tell the orchestrator to track which tickets have merged into the integration branch itself and compute the frontier from that.
+这是 GitHub 上的一个已知问题。tracker 的 blocked-by 计数只有在某个前置任务*关闭*时才会减少，而 ticket 通常在 PR 合并时才关闭，也就是运行结束时。对于起始的图，tracker 是正确的来源，但在运行中途它就是过期的。告诉编排者自己去跟踪哪些 ticket 已经合并进集成分支，并据此计算 frontier。
 
-**Does this replace Sandcastle or an AFK script?**
+**它会取代 Sandcastle 或 AFK 脚本吗？**
 
-No. People ask because the skills now reach into implementation: "is Sandcastle still relevant? Your skills now seem to be able to handle implementation as well." `implement-spec` puts an agent in charge of orchestration inside one harness session, which needs no infrastructure and lets you watch and steer. For work that is truly [AFK](https://www.aihero.dev/ai-coding-dictionary/afk), a deterministic loop ([Sandcastle](https://github.com/mattpocock/sandcastle), a shell script, a CI job) is faster, cheaper, and more reliable, because no agent makes the orchestration decisions.
+不会。人们这么问，是因为这些 skills 现在伸进了实现环节：“Sandcastle 还相关吗？你的 skills 现在似乎也能处理实现了。” `implement-spec` 让一个 agent 在一个 harness session 内负责编排，这不需要基础设施，也让你可以观察和指挥。对于真正 [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) 的工作，确定性的循环（[Sandcastle](https://github.com/mattpocock/sandcastle)、shell 脚本、CI 作业）更快、更便宜，也更可靠，因为没有 agent 来做编排决策。
 
-**A ticket's key test was skipped inside its worktree, and it reported green.**
+**一个 ticket 的关键测试在它的 worktree 里被跳过了，却报告通过。**
 
-A worktree holds only what git tracks. Tests that read gitignored fixtures, local databases, or credentials can silently skip there. For a ticket whose verification depends on untracked material, tell the orchestrator to run it in the main checkout instead.
+worktree 里只有 git 跟踪的内容。读取被 gitignore 的 fixture、本地数据库或凭据的测试，在 worktree 里可能悄悄被跳过。如果一个 ticket 的验证依赖未被跟踪的材料，告诉编排者改在主 checkout 里运行它。
 
-## It's working if
+## 它正常工作的标志
 
-- Several implementers are running at once whenever the graph allows, not one after another.
-- A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
-- Every ticket's trace shows `tdd` running, with a failing test before the code.
-- Merges into the integration branch are fast-forwards, not conflict resolutions.
-- The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
+- 只要图允许，就有多个 implementer 同时运行，而不是一个接一个。
+- 一个 ticket 在它的最后一个前置任务落到集成分支时就立刻开始，而不是等整次运行结束。
+- 每个 ticket 的 trace 都显示 `tdd` 在运行，并且在写代码之前先有一个失败的测试。
+- 合并进集成分支都是 fast-forward，而不是解决冲突。
+- 运行结束在一条分支上，每个 ticket 都已解决，并且只有在你的 tracker 想开 PR 时才开 PR。
 
-## Where it fits
+## 它在整体中的位置
 
-`implement-spec` is the build step of the main chain, as the parallel alternative to running [implement](https://aihero.dev/skills-implement) once per ticket:
+`implement-spec` 是主链上的构建步骤，是逐个 ticket 运行 [implement](https://aihero.dev/skills-implement) 的并行替代方案：
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement-spec → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which declares the blocking edges it reads as a task graph, and [code-review](https://aihero.dev/skills-code-review), which it runs over the integration branch before closing out. [ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
+它的邻居是 [to-tickets](https://aihero.dev/skills-to-tickets)，它声明了 `implement-spec` 当作任务图读取的前置依赖；还有 [code-review](https://aihero.dev/skills-code-review)，它在收尾前在集成分支上运行。当你拿不准自己处在哪个流程时，[ask-matt](https://aihero.dev/skills-ask-matt) 是整个 skill 集合的路由器。

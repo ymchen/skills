@@ -1,82 +1,82 @@
-## What it does
+## 它做什么
 
-`grill-with-docs` interviews you about a plan or design until you and the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) share one understanding of it, and writes the vocabulary and the hard decisions into your repo while it does. It is the same interview [grill-me](https://aihero.dev/skills-grill-me) runs (a round of questions, then wait, then the next round), pointed at a codebase.
+`grill-with-docs` 会就一个计划或设计访谈你，直到你和 [agent](https://www.aihero.dev/ai-coding-dictionary/agent) 对它有了同一份理解；在访谈过程中，它还会把词汇和那些艰难的决策写进你的 repo。它跑的是与 [grill-me](https://aihero.dev/skills-grill-me) 相同的访谈（一轮问题，然后等待，再下一轮），只是指向一个代码库。
 
-It is **[stateful](https://www.aihero.dev/ai-coding-dictionary/stateful)**. Every other grilling skill leaves the [session](https://www.aihero.dev/ai-coding-dictionary/session) in your head; this one leaves files on disk. When a term resolves, the skill writes it to `GLOSSARY.md` at once, not in a batch at the end. When a decision passes three gates, the skill writes it as an ADR. That is the whole difference, and it also causes most of the trouble people have with the skill. The artifacts are real files in a real repo, so they can be missing when you expected them, and they can drift when more than one person writes them.
+它是**[有状态的](https://www.aihero.dev/ai-coding-dictionary/stateful)**。其他所有 grilling skill 都只把 [session](https://www.aihero.dev/ai-coding-dictionary/session) 留在你的脑子里；这一个会在磁盘上留下文件。当一个术语确定下来时，skill 会立刻把它写进 `GLOSSARY.md`，而不是到最后批量写入。当一个决策通过三道门槛时，skill 会把它写成一份 ADR。区别就是这些，而人们使用这个 skill 遇到的大多数麻烦也源于此。这些产物是真实 repo 里的真实文件，所以它们可能在你以为存在的时候缺失，也可能在多人写入时发生漂移。
 
-## When to reach for it
+## 何时使用
 
-You invoke this by typing `/grill-with-docs`, and the agent won't reach for it on its own.
+输入 `/grill-with-docs` 即可调用它，agent 不会自己主动使用。
 
-Reach for it at the start of a change, in a repo, when the plan is still fuzzy and the words for the thing are not settled yet. It is the single-session tool. Which grilling skill you want depends on what is in front of you:
+在 repo 里开始一项改动时使用它，此时计划还很模糊，那件东西该怎么称呼也还没定。它是单次 session 的工具。你需要哪种 grilling skill，取决于你面前是什么：
 
-| What you have | Reach for |
+| 你手上有什么 | 该用哪个 |
 | --- | --- |
-| You aren't working in a working directory at all | [grill-me](https://aihero.dev/skills-grill-me) |
-| A repo, and a change you can settle in one session | `grill-with-docs` |
-| An effort too big to hold in one session (a greenfield build, a large feature) | [wayfinder](https://aihero.dev/skills-wayfinder) |
-| A repo with no domain docs at all, and no particular feature in mind | `grill-with-docs`, aimed at the repo rather than a change |
-| A decision blocked on knowledge in someone else's head | [to-questionnaire](https://aihero.dev/skills-to-questionnaire) |
+| 你根本不在一个 working directory 中工作 | [grill-me](https://aihero.dev/skills-grill-me) |
+| 有一个 repo，以及一项一次 session 就能谈定的改动 | `grill-with-docs` |
+| 一次 session 装不下的大工程（从零开始的项目、大型功能） | [wayfinder](https://aihero.dev/skills-wayfinder) |
+| 一个完全没有领域文档的 repo，也没有具体在想哪个功能 | `grill-with-docs`，对着 repo 使用，而不是对着某项改动 |
+| 一个卡在别人脑子里的知识上的决策 | [to-questionnaire](https://aihero.dev/skills-to-questionnaire) |
 
-The wayfinder split comes down to session count: `/grill-with-docs` for single-session planning, `/wayfinder` for multi-session planning.
+wayfinder 的分界取决于 session 数量：单次 session 的规划用 `/grill-with-docs`，多 session 的规划用 `/wayfinder`。
 
-## Prerequisites
+## 前置条件
 
-The skill writes into your repo, so you need to be somewhere it is safe to write. Resolved terms go to a `GLOSSARY.md` glossary at the root, or to the relevant context's `GLOSSARY.md`, if a `GLOSSARY-MAP.md` at the root marks the repo as multi-context. Decisions go to `docs/adr/`. The skill creates both only when it needs them. Nothing exists until the first term or decision is settled, so you set up nothing in advance.
+这个 skill 会往你的 repo 里写东西，所以你需要身处一个可以安全写入的地方。确定下来的术语写到根目录的 `GLOSSARY.md` 词汇表里；如果根目录的 `GLOSSARY-MAP.md` 标明这个 repo 是多上下文的，就写到对应上下文的 `GLOSSARY.md`。决策写到 `docs/adr/`。这两处都只在 skill 需要时才创建。在第一个术语或决策定下来之前，什么都不存在，所以无需提前做任何设置。
 
-It also needs two other skills present, because its own `SKILL.md` is one line that delegates to them. [grilling](https://aihero.dev/skills-grilling) supplies the interview, and [domain-modeling](https://aihero.dev/skills-domain-modeling) supplies the writing. Installing `grill-with-docs` alone gets you a skill that does not work.
+它还需要另外两个 skill 就位，因为它自己的 `SKILL.md` 只有一行，把工作委托给它们。[grilling](https://aihero.dev/skills-grilling) 提供访谈，[domain-modeling](https://aihero.dev/skills-domain-modeling) 提供写作。只安装 `grill-with-docs`，得到的会是一个不能用的 skill。
 
-## The paper trail
+## 书面记录
 
-Three things come out of a session, and they are not equal.
+一场 session 会产生三样东西，它们的分量并不相同。
 
-| What resolved | Where it lands |
+| 确定下来的东西 | 落在哪里 |
 | --- | --- |
-| A term: the project's own word for a thing | `GLOSSARY.md`, inline, the moment it resolves |
-| A decision that is hard to reverse, surprising without context, and a real trade-off | An ADR under `docs/adr/` |
-| Everything else you decided | The conversation, and nowhere else |
+| 一个术语：项目自己对某件事物的叫法 | 在它确定下来的那一刻，就地写进 `GLOSSARY.md` |
+| 一个难以逆转、不了解背景会觉得意外，而且是真正权衡取舍的决策 | `docs/adr/` 下的一份 ADR |
+| 你决定的其他一切 | 只在对话里，别处没有 |
 
-That third row is the one that catches people out. `GLOSSARY.md` is only a glossary. It holds no implementation details, no [spec](https://www.aihero.dev/ai-coding-dictionary/spec), and no scratch notes. An ADR needs all three conditions at once, so most decisions do not qualify and most sessions produce none. A session that yields a sharper glossary and zero ADRs is working as designed, but it means most of what you agreed exists only in the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) you agreed it in. Hand that same conversation to [to-spec](https://aihero.dev/skills-to-spec) rather than [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) it.
+第三行才是容易让人栽跟头的那一行。`GLOSSARY.md` 只是一个词汇表。它不包含实现细节，不是 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)，也不是草稿笔记。一份 ADR 必须同时满足三个条件，所以大多数决策不够格，大多数 session 一份 ADR 也产不出。一场 session 如果产出了更凝练的词汇表、零份 ADR，那正是按设计在工作；但这也意味着你们达成共识的大部分内容，只存在于你们达成共识时的那个 [上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window) 里。把同一场对话交给 [to-spec](https://aihero.dev/skills-to-spec)，而不是把它[清空](https://www.aihero.dev/ai-coding-dictionary/clearing)。
 
-The glossary is the main output. This skill builds domain language: the project's own words, agreed once, so you, the agent and your colleagues do not have to work them out again. Not everyone agrees that this improves agent performance. The strongest objection is that a term and its plain-English expansion get the same result from the [model](https://www.aihero.dev/ai-coding-dictionary/model), and that the vocabulary mainly shortens communication between the humans who share it. On that view the glossary is still valuable, but the value goes to the humans.
+词汇表是主要产出。这个 skill 建立的是领域语言：项目自己的用语，一次商定好，这样你、agent 和你的同事不必再重新琢磨它们。并非所有人都认同这能提升 agent 的表现。最有力的反对意见是：一个术语和它用平实语言展开的说法，从 [model](https://www.aihero.dev/ai-coding-dictionary/model) 那里得到的结果相同，这套词汇主要只是缩短了共享它的人之间的沟通。按这种看法，词汇表仍然有价值，但价值归于人类。
 
-## Common questions
+## 常见问题
 
-**Should I use this or `/wayfinder`?**
-Scope decides it. Use this for anything you can settle in one session; use [wayfinder](https://aihero.dev/skills-wayfinder) when the effort is too big to hold in one, and it charts the work as a map of decision [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) first. Wayfinder is slower and denser, and reaching for it on a well-scoped feature is the common mistake. It does not replace this skill, and it can start a grilling session for the parts of the map that suit one.
+**我应该用这个还是 `/wayfinder`？**
+看范围。能在一个 session 里定下来的，就用这个；工程大到一次 session 装不下时，用 [wayfinder](https://aihero.dev/skills-wayfinder)，它会先把工作画成一张由决策 [任务（ticket）](https://www.aihero.dev/ai-coding-dictionary/ticket) 组成的地图。wayfinder 更慢、更密，在范围明确的功能上用它是最常见的错误。它不取代这个 skill，并且可以为地图中适合访谈的部分启动一轮 grilling session。
 
-**It ran, but no `GLOSSARY.md` and no ADRs appeared.**
-There are two known causes. The first is that nothing qualified. ADRs need all three gates, and a session about a change with no new vocabulary has nothing to write. The second is a real bug. When the skill runs inside another orchestration layer (a spec-driven-development wrapper, a multi-agent framework, a rule that invokes it as a step in someone else's pipeline), users report that the file-writing half silently does not happen, while the interview still runs. The bug is filed and unfixed. If you are in that setup, check the working directory before you trust the session's output.
+**它跑了，但没有出现 `GLOSSARY.md`，也没有 ADR。**
+有两个已知原因。第一个是什么都不够格。ADR 需要三道门槛全部满足，而一场关于某项改动、没有新词汇的 session 也无从下笔。第二个是一个真实的 bug。当这个 skill 在另一个编排层里运行（spec-driven-development 的包装器、多 agent 框架、一条把它当作别人流水线中某一步来调用的规则）时，用户报告说写文件的那一半会悄无声息地不发生，而访谈仍然照常进行。这个 bug 已提交，尚未修复。如果你处在这样的环境中，在信任 session 的输出之前先检查一下 working directory。
 
-**It asked everything at once, with no recommendations, and never mentioned `GLOSSARY.md`.**
-That is the skill failing to load its two dependencies. Because `SKILL.md` is a one-line delegation, an agent that does not pick up [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) guesses at what grilling means, and you get every question at once with no structure. Partial loading is more confusing. `grilling` loads, `domain-modeling` does not, and you get a good interview with no paper trail. How often it happens depends on the model and the [effort](https://www.aihero.dev/ai-coding-dictionary/effort) level, and it is the most reported problem with this skill. If you suspect it, ask the agent directly which skills it loaded.
+**它一次把所有问题都问了，没给任何建议，也始终没提 `GLOSSARY.md`。**
+那是这个 skill 没能加载它的两个依赖。由于 `SKILL.md` 只有一行委托，没有加载 [grilling](https://aihero.dev/skills-grilling) 和 [domain-modeling](https://aihero.dev/skills-domain-modeling) 的 agent 只能猜 grilling 是什么意思，结果你会一次性收到所有问题，毫无结构。部分加载更让人困惑：`grilling` 加载了，`domain-modeling` 没加载，你会得到一场不错的访谈，却没有书面记录。它发生的频率取决于模型和 [effort](https://www.aihero.dev/ai-coding-dictionary/effort) 等级，这是关于这个 skill 报告最多的问题。如果你怀疑是这种情况，直接问 agent 它加载了哪些 skill。
 
-**Where did all my other decisions go?**
-Into the conversation only. This is the most serious open complaint about the skill. The glossary is not a spec, most answers do not earn an ADR, and no record links each resolved answer to a spec, a ticket and a test. Later steps soften precise answers (ordering guarantees, negative requirements, numeric defaults) into weaker prose, and the result can look complete while missing the thing you decided. For now, keep the session and feed it straight to [to-spec](https://aihero.dev/skills-to-spec). Then re-read the spec against your own answers rather than assuming it captured them.
+**我其他那些决策都去哪了？**
+只在对话里。这是关于这个 skill 最严重的未解决抱怨。词汇表不是 spec，大多数答案够不上一篇 ADR，也没有任何记录把每个已经定下的答案和一份 spec、一个任务（ticket）和一项测试关联起来。后面的步骤会把精确的答案（顺序保证、否定式要求、数值默认值）软化成语义更弱的文字，结果看起来完整，却漏掉了你当初定下的东西。目前，请保留这场 session，把它直接喂给 [to-spec](https://aihero.dev/skills-to-spec)。然后对照你自己的回答重新读一遍 spec，而不要假设它已经捕捉到了。
 
-**Can I point it at an existing repo that has no docs at all?**
-Yes. This is the right skill for a codebase with no ADRs, no domain language and no design principles: invoke it and say "help me document my repo". Users often pair it with [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) for building or repairing a `GLOSSARY.md`. Expect to steer it. It reads code and asks you about what it finds, and you decide which of the words already in the codebase are the right ones.
+**我可以把它指向一个完全没有文档的现有 repo 吗？**
+可以。对于没有 ADR、没有领域语言、也没有设计原则的代码库，这就是合适的 skill：调用它，并说 “help me document my repo”。用户经常把它和 [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) 搭配起来，用来建立或修复 `GLOSSARY.md`。要准备好引导它。它会读代码，并就发现的东西问你，而由你决定代码库里已有的哪些词才是对的。
 
-**What should I do when the session ends?**
-The skill's closing message is often open-ended, which is a known problem. In the main flow the answer is [to-spec](https://aihero.dev/skills-to-spec), in the same conversation. If the change is small enough to build immediately, go straight to [implement](https://aihero.dev/skills-implement) instead.
+**session 结束时我应该做什么？**
+这个 skill 的收尾消息往往很开放，这是一个已知问题。在主流程里，答案是同一次对话中的 [to-spec](https://aihero.dev/skills-to-spec)。如果改动小到可以马上动手做，就直接去 [implement](https://aihero.dev/skills-implement)。
 
-**Why is it called that?**
-Nobody is happy with the name. There is an open suggestion to rename it `grill-domain-model`, which describes the behaviour more accurately. Nothing has moved on it. If a rename ever lands, the docs page moves with it and the URL changes.
+**它为什么叫这个名字？**
+没人对这个名字满意。有一个尚未实施的建议是把它改名为 `grill-domain-model`，这个名字更准确地描述了它的行为。这件事没有任何进展。如果哪天真的改名，文档页也会一起搬走，URL 也会跟着变。
 
-## It's working if
+## 它正常工作的标志
 
-- `GLOSSARY.md` changes *during* the session, term by term, rather than appearing in one lump at the end.
-- The glossary reads as pure vocabulary (your project's words with tight definitions) and contains no implementation detail or spec-like prose.
-- Questions the codebase can answer get answered by reading the codebase, not asked of you.
-- You get few or no ADRs, and the ones you get are decisions you would be annoyed to have to argue again.
-- It challenges a word you used because your existing glossary defines it differently.
+- `GLOSSARY.md` 在 session *进行期间*逐个术语地变化，而不是到最后一次性冒出来。
+- 词汇表读起来是纯粹的词汇（你项目自己的用语，定义严密），不包含实现细节，也没有像 spec 那样的文字。
+- 代码库能回答的问题，靠读代码库来回答，而不是拿去问你。
+- 你得到的 ADR 很少，甚至没有；得到的那些，也是你一想到还要再争一遍就烦的决策。
+- 它会质疑你用过的某个词，因为你现有的词汇表对它有不同的定义。
 
-## Where it fits
+## 它在整体中的位置
 
-`grill-with-docs` is the head of the main build chain:
+`grill-with-docs` 是主构建链的排头：
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-It comes before anything is written down as a spec. It produces the shared understanding and settled vocabulary that [to-spec](https://aihero.dev/skills-to-spec) then synthesises without interviewing you again. Its close neighbours are [grill-me](https://aihero.dev/skills-grill-me), the same interview with no repo and no files, and [domain-modeling](https://aihero.dev/skills-domain-modeling), the glossary-and-ADR discipline it drives; both use the [grilling](https://aihero.dev/skills-grilling) primitive for the interview. Upstream of it, [wayfinder](https://aihero.dev/skills-wayfinder) charts efforts too large for one session and can hand parts of the map back down to it. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+它出现在任何东西被写成 spec 之前。它产出的共同理解和已经定下的词汇，[to-spec](https://aihero.dev/skills-to-spec) 之后无需再次访谈就能直接综合出来。它的近邻是 [grill-me](https://aihero.dev/skills-grill-me)，同样的访谈，但没有 repo 也没有文件；以及 [domain-modeling](https://aihero.dev/skills-domain-modeling)，它所驱动的词汇表与 ADR 的纪律。两者都用 [grilling](https://aihero.dev/skills-grilling) 这个 primitive 来做访谈。在它的上游，[wayfinder](https://aihero.dev/skills-wayfinder) 为一次 session 装不下的工程画地图，可以把地图中的部分内容再交回给它。当你不确定哪个 skill 或流程合适时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为你指路。

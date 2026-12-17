@@ -1,95 +1,95 @@
-## What it does
+## 它做什么
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
+`implement` 构建已经定好的工作。你把它指向一份 [任务（ticket）](https://www.aihero.dev/ai-coding-dictionary/ticket)、一份 [规格](https://www.aihero.dev/ai-coding-dictionary/spec)，或者刚在对话里商定的计划，它就会写出代码，在 seam 上驱动 [tdd](https://aihero.dev/skills-tdd)，边走边做类型检查，最后运行 [code-review](https://aihero.dev/skills-code-review)，并提交到当前分支。
 
-It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
+它绝不重新打开计划。没有访谈，没有澄清轮，也不会提出另一种做法。上游定下来的一切就是输入，而这个 skill 的全部工作就是把它变成一次提交。这就是它与对着一个全新的 [agent](https://www.aihero.dev/ai-coding-dictionary/agent) 打一句「build this」的区别：后者常常一边构建一边重新设计这项工作。
 
-## When to reach for it
+## 何时使用
 
-You invoke this by typing `/implement` yourself, and the agent won't reach for it on its own. It ships with `disable-model-invocation: true`, so no other skill can call it either. Wherever [ask-matt](https://aihero.dev/skills-ask-matt) or [to-tickets](https://aihero.dev/skills-to-tickets) says "then `/implement` per ticket", that is an instruction to you, not something the agent will do unprompted.
+你自己输入 `/implement` 来调用它，agent 不会自己主动用它。它自带 `disable-model-invocation: true`，所以其他 skill 也无法调用它。只要 [ask-matt](https://aihero.dev/skills-ask-matt) 或 [to-tickets](https://aihero.dev/skills-to-tickets) 说「然后每个 ticket 跑一遍 `/implement`」，那都是对你说的指令，不是 agent 会主动去做的事。
 
-Where the work currently lives decides whether this is the right skill:
+工作目前放在哪里，决定了这是否是合适的 skill：
 
-| The work is… | Reach for |
+| 工作现在处于… | 该用 |
 | --- | --- |
-| A ticket on the tracker | `/implement #42`, one ticket per [session](https://www.aihero.dev/ai-coding-dictionary/session), [clearing](https://www.aihero.dev/ai-coding-dictionary/clearing) context between tickets |
-| A spec, not yet split up, and the build spans sessions | [to-tickets](https://aihero.dev/skills-to-tickets) first, then `/implement` per ticket |
-| A spec, and the build is small | `/implement` directly against the spec |
-| Only in the conversation you just had, and it's still small | `/implement` right there, in the same window |
-| Not written down anywhere yet | [grill-with-docs](https://aihero.dev/skills-grill-with-docs), or [grill-me](https://aihero.dev/skills-grill-me) if there's no codebase |
-| One concrete behaviour you want test-first, with no spec | [tdd](https://aihero.dev/skills-tdd) directly |
-| Already built, and you want it checked | [code-review](https://aihero.dev/skills-code-review) directly |
+| issue tracker 上的一个 ticket | `/implement #42`，每个 [session](https://www.aihero.dev/ai-coding-dictionary/session) 一个 ticket，在 ticket 之间[清理](https://www.aihero.dev/ai-coding-dictionary/clearing)上下文 |
+| 一份还没拆分的 spec，而且构建跨多个 session | 先 [to-tickets](https://aihero.dev/skills-to-tickets)，再按 ticket 跑 `/implement` |
+| 一份 spec，而且构建规模很小 | 直接对这份 spec 跑 `/implement` |
+| 只在刚结束的对话里，而且它仍然很小 | 就在同一个窗口里跑 `/implement` |
+| 还没有写到任何地方 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，如果没有代码库就用 [grill-me](https://aihero.dev/skills-grill-me) |
+| 一个你想要测试先行的具体行为，而且没有 spec | 直接用 [tdd](https://aihero.dev/skills-tdd) |
+| 已经构建好了，你想检查一下 | 直接用 [code-review](https://aihero.dev/skills-code-review) |
 
-The same-session case is worth naming because the skill's own first line doesn't cover it. `SKILL.md` says "the spec or tickets", which pushes the [model](https://www.aihero.dev/ai-coding-dictionary/model) to look for a file that doesn't exist. If the plan lives only in the thread, say so when you invoke it.
+同一个 session 的情况值得单独提出来，因为 skill 自己的第一行没有涵盖它。`SKILL.md` 写的是「the spec or tickets」，这会促使 [模型](https://www.aihero.dev/ai-coding-dictionary/model) 去找一个并不存在的文件。如果计划只存在于这次对话里，调用时就要说明这一点。
 
-## Prerequisites
+## 前置条件
 
-`implement` commits to the branch you are on. It does not create one, and it does not ask. Check you are on the branch you want the work on before you start.
+`implement` 会提交到你当前所在的分支。它不会创建分支，也不会询问。开始前，先确认你正处在希望这些工作落在其上的分支。
 
-If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) configured the tracker they live on. `code-review` reads the same configuration to find the originating spec at close-out.
+如果这些 ticket 来自 [to-tickets](https://aihero.dev/skills-to-tickets)，它们所在的 issue tracker 是由 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 配置的。`code-review` 在收尾时会读取同一份配置，找到最初的 spec。
 
-## What one run does
+## 一次运行做什么
 
-A run has five steps, in order:
+一次运行有五个步骤，按顺序：
 
-1. Read the ticket and its spec, if it has one, and work out the seams.
-2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
-3. Typecheck often, run single test files as it goes.
-4. Run the full test suite once, at the end.
-5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
+1. 读取 ticket 及其 spec（如果有），并确定 seam。
+2. 在事先商定的 seam 上驱动 [tdd](https://aihero.dev/skills-tdd)，一次一个 red-green 切片。
+3. 经常做类型检查，边做边跑单个测试文件。
+4. 最后完整跑一次测试套件。
+5. 运行 [code-review](https://aihero.dev/skills-code-review)，然后提交到当前分支。
 
-One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
+一次运行覆盖一个 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 产出的 ticket 是 tracer-bullet 垂直切片，大小正好装进一个全新的 [上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)，所以预期的节奏是：清空上下文，实现一个 ticket，提交，再清空。每次运行只需要自己的 ticket 和 spec，所以你可以丢掉上一个 ticket 的上下文。
 
-## Pre-agreed seams
+## 事先商定的 seam
 
-The skill's central idea is the **seam**, the public boundary you observe behaviour at without reaching inside. Tests live at seams. When the seam is agreed before any code exists, the tests last, and you can rewrite the implementation underneath without changing them.
+这个 skill 的核心思想是 **seam**：一个公共边界，你在不深入内部的情况下就能观察行为。测试就位于 seam 上。如果在任何代码存在之前就商定了 seam，测试就能持久，你可以在下面重写实现而不改动它们。
 
-The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing inside `implement` agrees the seams. `tdd` is the skill that asks, and it refuses to write a test at an unconfirmed seam. So in practice the agreement happens either upstream in the spec, or in the first exchange of the run. If it happens nowhere, the run becomes "just write the code" and nothing warns you. Naming the seams in the spec is what stops that.
+「事先商定」这部分很重要，也是这个 skill 最薄弱的地方。`implement` 内部没有任何东西会去商定 seam。负责发问的是 `tdd` 这个 skill，它拒绝在未经确认的 seam 上写测试。所以在实践中，商定要么发生在上游的 spec 里，要么发生在这次运行的第一次交流中。如果哪里都没有发生，这次运行就变成「只管写代码」，而且没有任何东西提醒你。在 spec 里写明 seam 正是阻止这种情况的办法。
 
-## Common questions
+## 常见问题
 
-**It finished, but my ticket is still open and the acceptance criteria are still unchecked.**
+**它跑完了，但我的 ticket 还开着，验收标准也还没勾。**
 
-Correct, and expected. `implement` has no completion step. It ends at the commit and never touches the work item. This is the same on GitHub Issues and on the local markdown tracker, so it is not a tracker integration problem. It also does not act on the findings `code-review` produced, and does not tick the `- [ ]` boxes on the originating issue. Close the ticket and reconcile the criteria yourself. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
+正确，也在预期之中。`implement` 没有完成步骤。它在提交处结束，从不碰那个工作项。GitHub Issues 和本地 markdown tracker 都是如此，所以这不是 tracker 集成的问题。它也不会处理 `code-review` 产出的发现，不会去勾原始 issue 上的 `- [ ]` 复选框。ticket 要你自己关，验收标准要你自己核对。这一点在依赖链上最重要，因为 `to-tickets` 把可开始任务集合（frontier）定义为所有阻塞项都已关闭的 ticket。如果没有任何 ticket 被关闭，就永远不会有 ticket 看起来被解除阻塞。
 
-**Can I point it at all my tickets at once, or run several in parallel?**
+**我可以一次指向我所有的 ticket，或者并行跑好几个吗？**
 
-Not with `/implement`: one invocation, one ticket. For a whole spec in one run, use [implement-spec](https://aihero.dev/skills-implement-spec), which gives each ticket on the ready frontier to a [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) in its own worktree, then merges the results onto one integration branch. Running several `/implement` sessions side by side in one checkout is worse than unsupported. One field report describes a `git commit --amend` in one session landing on another session's commit, a stash vanishing from `refs/stash`, and commits landing on the wrong branch, all in a single afternoon across three issues. The sessions share one working directory, one index, and one HEAD. Users work around this with git worktrees, but `refs/stash` is shared across worktrees too, so worktrees alone do not fix the stash case.
+用 `/implement` 不行：一次调用，一个 ticket。要在一次运行里处理一整份 spec，请用 [implement-spec](https://aihero.dev/skills-implement-spec)，它把可开始任务集合（frontier）上的每个 ticket 交给自己 worktree 里的一个 [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent)，然后把结果合并到一个集成分支。在同一个 checkout 里并排跑多个 `/implement` 会话，比不支持还糟。一份现场报告描述了一个下午之内跨三个 issue 的情形：一个会话里的 `git commit --amend` 落到了另一个会话的提交上，一个 stash 从 `refs/stash` 里消失，还有提交落到了错误的分支上。这些会话共享同一个工作目录、同一个 index 和同一个 HEAD。用户用 git worktree 来绕过，但 `refs/stash` 也是跨 worktree 共享的，所以单靠 worktree 解决不了 stash 那种情况。
 
-**Can it open a pull request instead of committing?**
+**它可以开 pull request 而不是提交吗？**
 
-Not built in. It commits straight to the current branch. Several people find this too eager, because the code lands before they can verify it works. There is no configuration flag and no PR mode. People override it in the invocation ("commit to a branch and open a PR") or by editing their local copy of the skill. When the agent does write the PR, [pr](https://aihero.dev/skills-pr) shapes its body.
+没有内置。它会直接提交到当前分支。有些人觉得这太急了，因为代码在他们能验证它是否可用之前就落地了。没有配置开关，也没有 PR 模式。人们在调用时覆盖它（「commit to a branch and open a PR」），或者改自己本地那份 skill。当 agent 真的去写 PR 时，[pr](https://aihero.dev/skills-pr) 会组织它的正文。
 
-**Can I keep the review out of the run?**
+**我可以把评审从这次运行里去掉吗？**
 
-Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://aihero.dev/skills-code-review) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
+可以。有些人不想把它放在那里，因为让 agent 评审它自己刚写的代码，会偏向自己的方案。在一个全新的 session 里针对一个固定点运行 [code-review](https://aihero.dev/skills-code-review) 是可行的替代方案。同样的偏见也是那个 skill 把它的两条轴放在各自独立的 subagent 里跑的原因。
 
-**One ticket burned 150k tokens. Am I using it wrong?**
+**一个 ticket 烧掉了 150k tokens。是我用错了吗？**
 
-Probably not. The ticket is more likely too big. A run does codebase exploration, a red-green loop per seam, a full suite, and a review, so a non-trivial ticket exceeding 100k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) is normal rather than a sign something broke. The fix is upstream. Right-size the tickets in [to-tickets](https://aihero.dev/skills-to-tickets) so each fits one fresh window. If a single ticket keeps going over, split it rather than raising the [effort](https://www.aihero.dev/ai-coding-dictionary/effort) level.
+大概不是。更可能是这个 ticket 太大了。一次运行要做代码库探索、每个 seam 一轮 red-green 循环、一整套测试，再加一次评审，所以一个不简单的 ticket 超过 100k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) 很正常，而不是哪里坏了的信号。修复要往上游做。在 [to-tickets](https://aihero.dev/skills-to-tickets) 里把 ticket 的大小调合适，让每个 ticket 都装进一个全新的窗口。如果单个 ticket 总是超标，就把它拆开，而不是提高 [effort](https://www.aihero.dev/ai-coding-dictionary/effort) 等级。
 
-**`/implement #2` in a fresh session worked on something completely unrelated.**
+**在一个全新 session 里跑 `/implement #2`，干的却是完全不相干的事。**
 
-The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference (and its spec, if any) from the issue tracker, states the ticket's title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
+agent 把 `#2` 解析成了上下文里另一个编号列表（比如一个 todo 文件或清单）的条目，而不是配置好的 issue tracker。`implement` 现在会从 issue tracker 获取传入的引用（以及它的 spec，如果有），在开始前先说出 ticket 的标题，并在引用有歧义时发问。核对那个标题是不是你想要的 ticket；传入 issue URL 或 `owner/repo#2` 就能完全消除歧义。
 
-## It's working if
+## 它正常工作的标志
 
-- The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
-- You can see an actual `tdd` Skill tool call in the trace, not just tests appearing in the diff.
-- Typechecks and single test files run repeatedly during the run, and the full suite runs once near the end.
-- The run reaches a commit on your current branch without you prompting it to carry on.
-- The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
+- 会话一开头就读 ticket 或 spec，并复述它将构建什么，而不是问你想要构建什么。
+- 你能在 trace 里看到一个真实的 `tdd` Skill 工具调用，而不只是 diff 里冒出来的测试。
+- 类型检查和单个测试文件在运行中反复执行，完整测试套件在接近末尾时跑一次。
+- 不用你催促，这次运行就到达你当前分支上的一个提交。
+- diff 是一个 ticket 分量的改动：一个贯穿每一层的垂直切片，而不是好几个 ticket 被扫在一起。
 
-## Where it fits
+## 它在整体中的位置
 
-`implement` is the build step of the main chain:
+`implement` 是主链的构建步骤：
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam; and [code-review](https://aihero.dev/skills-code-review), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+它的邻居是 [to-tickets](https://aihero.dev/skills-to-tickets)，它产出 implement 消费的 ticket，并声明决定它们顺序的阻塞边；[tdd](https://aihero.dev/skills-tdd)，由它在每个 seam 上内部驱动；以及 [code-review](https://aihero.dev/skills-code-review)，由它在提交前运行。它位于规划类 skill 的下游，并且信任它们。它不会重新校验交到手里的东西的形状，所以一份结构糟糕的 map 或者一个水平分层的 ticket，会照写出来的样子被构建。
 
-That trust is why [wayfinder](https://aihero.dev/skills-wayfinder) merges onto the chain at [to-spec](https://aihero.dev/skills-to-spec) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
+这种信任正是 [wayfinder](https://aihero.dev/skills-wayfinder) 在 [to-spec](https://aihero.dev/skills-to-spec) 处并入这条链、而不是把它的 map 直接接到 `implement` 的原因。只有当这项工作最后证明很小时，才从一份 map 直接走到 `implement`。
 
-[ask-matt](https://aihero.dev/skills-ask-matt) is the router over the whole set when you are not sure which flow you are in.
+[ask-matt](https://aihero.dev/skills-ask-matt) 是覆盖整套 skill 的路由器，当你拿不准自己处在哪条流程里时用它。

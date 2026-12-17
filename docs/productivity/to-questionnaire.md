@@ -1,78 +1,78 @@
-## What it does
+## 它做什么
 
-`to-questionnaire` turns a decision you can't settle on your own into a **questionnaire**: a Markdown document you hand to the one person who holds what you're missing, for them to fill in async or for the two of you to work through in a meeting.
+`to-questionnaire` 会把一个你独自无法敲定的决策变成一份**问卷**：一份 Markdown 文档，你把它交给掌握你所缺信息的那一个人，让对方异步填写，或由你们两人在一场会议上一起过完。
 
-It grills you about the **send**, never the subject. An interview about the topic is pointless, because not knowing the topic is why you're writing to someone else. So it asks the two things you can always answer (who this is going to, and what you need back from them) and aims every question in the document at the **gap** between the two.
+它盘问你的是**发送（send）**，从来不是主题。围绕话题做访谈毫无意义，因为你不知道这个话题，才需要去问别人。所以它只问你总能回答的两件事（这份问卷要发给谁，以及你需要对方回给你什么），并把文档里的每一个问题都对准这两者之间的**缺口**。
 
-## When to reach for it
+## 何时使用
 
-You invoke this by typing `/to-questionnaire`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
+你通过输入 `/to-questionnaire` 来调用它；[agent](https://www.aihero.dev/ai-coding-dictionary/agent) 不会自己主动使用它。
 
-Reach for it when a decision is blocked on knowledge that lives in one other person's head: a client, a domain expert, an exec who owns the business rules, a colleague on a team you don't sit with. Which skill you want depends on where the answers are:
+当一项决策被卡在另一个人脑子里的知识上时，就用它：客户、领域专家、掌握业务规则的高管、不在你所在团队的同事。你想要哪个 skill 取决于答案在哪里：
 
-| The answers are in… | Reach for |
+| 答案在…… | 用哪个 |
 | --- | --- |
-| Your own head, unsharpened | [grill-me](https://aihero.dev/skills-grill-me) |
-| The codebase | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
-| Someone else's head | `to-questionnaire` |
-| Nobody's head yet, the question needs something to react to | [prototype](https://aihero.dev/skills-prototype) |
+| 你自己的脑子里，还没理清楚 | [grill-me](https://aihero.dev/skills-grill-me) |
+| 代码库 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
+| 别人的脑子里 | `to-questionnaire` |
+| 谁的脑子里都还没有，这个问题还需要一个能对照的东西 | [prototype](https://aihero.dev/skills-prototype) |
 
-The common case is a [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) session that stalls because some of the questions it raised aren't yours to answer. Run `/to-questionnaire` in that same conversation to take those questions offline, then bring the answers back and carry on.
+常见的情况是，一场 [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) 会话因为其中一些被提出的问题轮不到你来回答而卡住。在那场对话里运行 `/to-questionnaire`，把这些问题的处理挪到线下，然后把答案带回来继续。
 
-## The send, not the subject
+## 发送，而不是主题
 
-The interview is two exchanges, and then it stops.
+这场访谈只有两轮交流，然后就结束。
 
-- **Who is it going to?** Their role, their expertise, their relationship to you. This sets the tone and how much context the document has to carry. An outside client needs orienting; a teammate does not.
-- **What do you need back?** The concrete decisions or facts you can't resolve alone. This becomes the checklist for the finished document. Every item you name gets a question aimed at it.
+- **这份问卷发给谁？** 对方的角色、专业领域、与你的关系。这决定了语气，以及文档需要携带多少上下文。外部客户需要先说明背景，同队同事则不需要。
+- **你需要对方回给你什么？** 你无法独自解决的具体决策或事实。这会成为最终文档的检查清单。你提到的每一项都会得到一个针对它的提问。
 
-Everything after that is drafting. The skill writes the file to `to-questionnaire-<slug>.md` in the current directory. There is no setup, no workspace, and nothing to configure.
+之后的一切都是起草。skill 会把文件写到当前目录下的 `to-questionnaire-<slug>.md`。不需要设置，没有 workspace，也没有需要配置的东西。
 
-## The document
+## 文档
 
-The document is a **discovery questionnaire**, because you lack the context and the recipient has it. That sets its shape:
+这份文档是一份**探索问卷**，因为你缺少上下文，而收件人拥有它。这决定了它的形态：
 
-- A purpose line naming the decision that depends on it, and a short context section for a recipient who knows none of your background.
-- Questions ordered **most-important-first** and grouped under themed headings, because async means you may only get one pass.
-- One idea per question, never compound, with an answer stub beneath it and a *why this matters* line only where a question could be misread.
-- Explicit permission to answer "I don't know", because a flagged uncertainty is useful and a confident guess that reads like a fact is not.
-- A closing catch-all: anything we didn't ask that we should know?
+- 一行点明所依赖决策的目的说明，再加一小段背景介绍，给完全不了解你背景的收件人看。
+- 问题按**最重要优先**排序，并归在按主题命名的标题下，因为异步意味着你可能只有一次机会。
+- 每个问题一个想法，绝不含复合问题；下方留一个回答占位，只有在问题可能被误解时才加一行*为什么这很重要*。
+- 明确允许回答「I don't know」，因为标出来的不确定性有用，而一个读起来像事实的自信猜测没有用。
+- 结尾的兜底问题：有没有我们没问到、但应该知道的事？
 
-The document is deliberately not two things. It isn't **branching**. The questions are a flat, grouped list, not a tree that skips section D if you answered A. It isn't **multi-recipient** either. One run produces one document for one person.
+这份文档刻意不做两件事。它不是**分支式的**。问题是一份扁平的、分组好的列表，不是回答了 A 就跳过 D 部分的树。它也不是**多收件人的**。一次运行只给一个人产出一份文档。
 
-## Common questions
+## 常见问题
 
-**Does it read my grilling session and extract the questions from it?**
-Not as a step of its own. The skill has no ingest phase. It asks about the send, then drafts. What makes it work after a grilling session is that you run it in the **same conversation**, so the [session](https://www.aihero.dev/ai-coding-dictionary/session) is already in [context](https://www.aihero.dev/ai-coding-dictionary/context) and the drafting can draw on it. If you start it in a fresh session, it knows nothing about the grilling, and you supply the topic again yourself when you answer "what do you need back?".
+**它会读我的 grilling 会话，并从中提取问题吗？**
+不会把它作为独立的一步。这个 skill 没有读取阶段。它先问发送的事，然后就开始起草。它在 grilling 会话之后仍然好用的原因，是你在**同一场对话**里运行它，所以 [session](https://www.aihero.dev/ai-coding-dictionary/session) 已经在 [context](https://www.aihero.dev/ai-coding-dictionary/context) 里，起草时能从中取材。如果你在一个全新的会话里启动它，它对 grilling 一无所知，你在回答「what do you need back?」时需要自己再把话题提供一次。
 
-**The missing answers don't all live with the same person. Can it split them by recipient?**
-No. Step one asks for *the* recipient, singular, and the skill pitches the tone and context of the whole document at them. If three people hold three parts of the answer, run it three times, once per person. People have asked for one document that routes questions by discipline or role, but that did not ship.
+**缺失的答案不都在同一个人那里。它能按收件人拆分吗？**
+不能。第一步问的是*那一个*收件人，单数，skill 会把整份文档的语气和上下文都对着这个人来定。如果三个人各掌握答案的一部分，就运行三次，每人一次。有人要求过一份文档能按学科或角色为问题分流，但那没有发布。
 
-**Are the questions dependent: does it skip sections based on earlier answers?**
-No. The dependent-question design was explored and did not ship. The output is a static document: themed groups, most-important-first, every question live. The objection to it is fair. A [model](https://www.aihero.dev/ai-coding-dictionary/model) that plans more than two or three questions ahead of a real answer plans badly, and a branching document has to plan all of them ahead of every answer.
+**这些问题是有依赖的吗：它会根据前面的回答跳过某些部分吗？**
+不会。依赖式问题的设计被探索过，但没有发布。输出是一份静态文档：按主题分组、最重要优先、每个问题都保留。对它（依赖式问题）的反对是有道理的。一个在得到真实回答之前就规划超过两三个问题的 [model](https://www.aihero.dev/ai-coding-dictionary/model) 会规划得很差，而一份分支文档必须在每个回答之前把全部问题都规划好。
 
-**What if the recipient doesn't know either?**
-The document tells them to say so. It explicitly asks for "I don't know" and partial answers. A flagged uncertainty is worth more than a guess, because a vague answer and a confidently wrong one look identical once they're back in your context.
+**如果收件人也不知道呢？**
+文档会告诉对方可以这么说。它明确要求「I don't know」和部分回答。标出来的不确定性比猜测更值钱，因为一个含糊的答案和一个自信的错误答案，一旦回到你的上下文里，看起来一模一样。
 
-**Does it send it anywhere (Slack, an issue tracker, email)?**
-No. It writes a Markdown file in the current directory and tells you the path. Delivery is yours: paste it into a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), drop it in a Slack thread, attach it to an email, or open it on a shared screen and work through it live. People have done all four by hand.
+**它会把它发送到什么地方吗（Slack、issue tracker、email）？**
+不会。它会在当前目录写一个 Markdown 文件，并告诉你路径。投递由你负责：把它粘贴到一个 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket)，放进 Slack 讨论串，作为邮件附件，或者在共享屏幕上打开并现场一起过。这四种做法都有人手工做过。
 
-**Isn't this just `/grill-me` in batch mode?**
-No. `grill-me` already asks in **rounds**. It asks the whole frontier of open questions at once, then recomputes it from your answers, so it already meets the "give me all the questions at once" need. `to-questionnaire` differs on another axis. It is about whose head the answers are in, not how the questions are delivered. To answer them yourself faster, use `grill-me`. To get them out of someone else, use this.
+**这不就是批处理模式的 `/grill-me` 吗？**
+不是。`grill-me` 本来就是**分轮**提问的。它一次问出 frontier 上的全部开放问题，然后根据你的回答重新计算 frontier，所以它已经满足「把所有问题一次给我」这个需求。`to-questionnaire` 的不同在另一个维度上：它关心答案在谁的脑子里，而不是问题怎么送达。想让自己回答得更快，用 `grill-me`。想从别人那里得到答案，用这个。
 
-**Couldn't I just ask the agent for this without a skill?**
-Yes, and plenty of people did before it existed: `OPEN_QUESTIONS.md` files, spreadsheets sent to clients, a "needs more info" ticket per unanswered question. The skill buys you two things: the interview never drifts onto the subject, and the document comes out in a shape a non-technical recipient can fill in. If you already have a house format that works, you don't need this.
+**没有 skill，我不能直接问 agent 要吗？**
+可以，而且在它存在之前，很多人就是这么做的：`OPEN_QUESTIONS.md` 文件、发给客户的电子表格、每个没回答的问题开一个「needs more info」任务。这个 skill 给你两样好处：访谈永远不会偏到主题上去，而且文档输出的形态能让非技术背景的收件人填得动。如果你已经有了一套行之有效的内部格式，就不需要它。
 
-## It's working if
+## 它正常工作的标志
 
-- It asks about the recipient and about what you need back, then stops asking. If it asks about the subject itself, the skill has gone wrong.
-- Every item you named as "what I need back" is traceable to a question in the file.
-- The questions read as aimed at what the *recipient* knows, not as your own open questions copied down verbatim.
-- You could hand the file to someone who wasn't in the conversation and they would know why they got it and by when to reply.
-- The answers that come back are usable input for a new grilling round, rather than a fresh set of questions.
+- 它问到收件人是谁、你需要对方回你什么，然后就停止提问。如果它开始问主题本身，这个 skill 就出错了。
+- 你列为「what I need back」的每一项，都能在文件里追溯到对应的问题。
+- 这些问题读起来是针对*收件人*知道什么来问的，而不是把你自己的开放问题原样抄下来。
+- 你可以把文件交给一个没参与对话的人，他们会知道自己为什么收到它，以及该在什么时候回复。
+- 拿回来的答案能作为新一轮 grilling 的可用输入，而不是又一组新问题。
 
-## Where it fits
+## 它在整体中的位置
 
-`to-questionnaire` is a reach-for-it-anytime standalone. You use it where your own knowledge ends and the next move is to ask another person, not to run another skill. That is most often mid-flow, when planning has stalled on something that isn't yours to decide.
+`to-questionnaire` 是一个随时可以拿起来用的独立工具。当你的知识到头、下一步是去问另一个人而不是再运行一个 skill 时，就用它。这通常发生在流程中途，规划卡在了一件轮不到你来决定的事情上。
 
-Its neighbour is [grill-me](https://aihero.dev/skills-grill-me), and the two differ on where the answers live. Grilling gets the answers from you; a questionnaire gets them from someone else. Feed what comes back into another grilling round, or into [grill-with-docs](https://aihero.dev/skills-grill-with-docs) or [to-spec](https://aihero.dev/skills-to-spec) if the work is heading for a build. When you're unsure which skill fits the moment, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+它的邻居是 [grill-me](https://aihero.dev/skills-grill-me)，两者的区别在于答案住在哪里。grilling 从你这里拿到答案；问卷从别人那里拿到。把带回来的内容送进下一轮 grilling，或者在事情要走向构建时，送进 [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 或 [to-spec](https://aihero.dev/skills-to-spec)。当你不确定此刻该用哪个 skill 时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为你指路。

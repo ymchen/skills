@@ -1,14 +1,14 @@
-# Metadata on grilling questions
+# grilling 问题上的元数据
 
-Grilling questions carry a title, a body and a recommended answer, and nothing more. Requests to tag each question with its impact, scope, reversibility, priority or the agent's confidence in its recommendation (as icons, labels or scores) are out of scope.
+grilling 的问题只带一个标题、一段正文和一个推荐答案，别的没有。要求给每个问题打上影响面、范围、可逆性、优先级，或 agent 对自己推荐的信心度（用图标、标签或分数），这些超出范围。
 
-## Why this is out of scope
+## 为什么超出范围
 
-A round is a short list of decisions you read and answer. Metadata on every question makes each round longer and gives you another thing to weigh, and the agent's own guesses about impact or confidence are no more reliable than its recommendation. If a decision matters more, the question body is the place to say why.
+一轮就是一份你读并回答的短清单。给每个问题加元数据会让每一轮更长，还多了一样要权衡的东西，而 agent 对影响面或信心度的自估，并不比它的推荐更可靠。如果某个决定更重要，问题正文才是说明原因的地方。
 
-When you want a round sorted by what matters, ask for it: "which of these are hard to undo?" or "how sure are you?" gets you the answer for that session, and a line in your `CLAUDE.md` / `AGENTS.md` makes it standing.
+想要某一轮按重要性排序，直接要：「这些里哪些很难回退？」或「你有多确定？」就能得到那次会话的答案，写进 `CLAUDE.md` / `AGENTS.md` 一行就能变成长期规则。
 
-## Prior requests
+## 以往请求
 
-- #1386: "grilling: every question looks equally important, so the high-stakes ones are hard to spot"
-- #1430: "grilling: rounds don't show which decisions are high-impact or how sure the recommendation is"
+- #1386：「grilling：每个问题看起来同样重要，高风险的那些很难被看见」
+- #1430：「grilling：每轮都不显示哪些决定影响大，也不显示推荐有多确定」

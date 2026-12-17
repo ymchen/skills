@@ -1,36 +1,36 @@
-## What it does
+## 它做什么
 
-You type `wait-what` when you did not understand a message. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) then re-pitches what it just said. It adds the context you were missing, writes in plain English, and uses the vocabulary from your project's `GLOSSARY.md`.
+当你没看懂一条消息时，你输入 `wait-what`。然后 [agent](https://www.aihero.dev/ai-coding-dictionary/agent) 会把它刚刚说过的话重新讲一遍。它补上你缺的上下文，用平实的语言来写，并使用你项目 `GLOSSARY.md` 里的词汇。
 
-The skill is three lines long. That is the design, not an unfinished draft. Skills against verbosity usually fail because they grow too long. A four-hundred-line concision skill still leaves the [model](https://www.aihero.dev/ai-coding-dictionary/model) verbose, because the model copies the length of the skill, not its request. This one has a single precise leading word and nothing else.
+这个 skill 只有三行。这是设计，不是没写完的草稿。针对啰嗦的 skill 通常会失败，因为它们会变长。一个四百行的简洁 skill 仍然会让 [model](https://www.aihero.dev/ai-coding-dictionary/model) 啰嗦，因为模型复制的是 skill 的长度，而不是它提出的要求。这一个只有一个精确的引导词，别的什么都没有。
 
-## When to reach for it
+## 何时使用
 
-You invoke it by typing `/wait-what`. The agent will not reach for it on its own, and it shouldn't. Only you know when you stopped following.
+你要输入 `/wait-what` 来调用它。agent 不会自己来用它，也不该。只有你知道自己从什么时候开始跟不上了。
 
-Use it as soon as you notice you're skimming. For example, the agent has started to use jargon it invented, put five acronyms in one sentence, or explained a decision whose premise you never saw. It fixes the conversation you're already in. To stop the jargon arriving at all, use [grill-with-docs](https://aihero.dev/skills-grill-with-docs), which builds the shared language upfront.
+一发现自己开始扫读，就用它。比如，agent 开始用它自创的术语，一句话里塞了五个缩写，或者解释了一个你从没看到过前提的决策。它修的是你已经在进行的这段对话。要想让术语根本不出现，用 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，它会在一开始就建立共享语言。
 
-## The name is the mechanism
+## 名字就是机制
 
-The leading word is **wait**. "Be concise" is an instruction about the agent's output, and the model obeys it by clipping words and losing you further. **Wait** is about *your* state. It says you stopped understanding here. An agent that hears "be brief" writes clipped fragments. An agent that hears "wait, you lost me" backs up and explains.
+起作用的引导词是 **wait**。“简洁一点”是关于 agent 输出的一条指令，模型会靠裁剪字词来执行它，结果让你更跟不上。**Wait** 说的是*你*的状态。它表示你在这里听不懂了。听到“简短点”的 agent 写出的是被裁过的碎片。听到“等一下，你把我弄丢了”的 agent 会退回去解释。
 
-That difference is the whole skill. Every popular fix for verbosity names the *output*: `/tldr`, `/no-fluff`, `/talk-normal`. The model over-corrects into clipped fragments that are shorter and no clearer. Naming the *listener* asks for both halves at once: fewer words **and** the context you were missing.
+这个区别就是整个 skill。所有流行的啰嗦解法命名的都是*输出*：`/tldr`、`/no-fluff`、`/talk-normal`。模型会矫枉过正，变成更短但没更清楚的碎片。命名*听者*则同时要求两半：更少的词 **还有** 你缺的上下文。
 
-The skill says re-pitch **that**, not "that last message". What lost you is usually bigger than one paragraph, so the agent decides how far back to go.
+这个 skill 说的是重新讲**那个**，不是“上一条消息”。让你跟丢的通常不止一段，所以由 agent 决定往回退多远。
 
-## It plugs into the language you already have
+## 它接入你已有的语言
 
-The body reuses the leading words already in your global `CLAUDE.md` and your project's `GLOSSARY.md`. ASD-STE100 Simplified Technical English sets the register. The ubiquitous language supplies the nouns. The skill, `CLAUDE.md` and `GLOSSARY.md` use the same [tokens](https://www.aihero.dev/ai-coding-dictionary/token), so invoking it is not a new instruction. It is a reminder of one the agent already agreed to.
+正文复用了你全局 `CLAUDE.md` 和项目 `GLOSSARY.md` 里已有的引导词。ASD-STE100 简化技术英语定下语体。统一语言提供名词。这个 skill、`CLAUDE.md` 和 `GLOSSARY.md` 用的是同样的 [tokens](https://www.aihero.dev/ai-coding-dictionary/token)，所以调用它不是一条新指令，而是对 agent 已经答应过的一条指令的提醒。
 
-If you have no `GLOSSARY.md` (and no `GLOSSARY-MAP.md` pointing to one for the context at hand), the skill still works. You lose only the domain-vocabulary half.
+如果你没有 `GLOSSARY.md`（也没有一个 `GLOSSARY-MAP.md` 为当前上下文指向一份），这个 skill 仍然能用。你只会失去领域词汇这一半。
 
-## It's working if
+## 它正常工作的标志
 
-- The re-pitch is **shorter and clearer**, not shorter and blunter.
-- It adds the premise you were missing, instead of only deleting words.
-- Project nouns replace invented ones. The terms in your `GLOSSARY.md` come back.
-- You can use it twice in a row, and it does not degrade into terseness.
+- 重讲之后**更短、更清楚**，而不是更短、更生硬。
+- 它补上你缺的前提，而不只是删词。
+- 项目的名词取代了那些自创词。你 `GLOSSARY.md` 里的术语回来了。
+- 你可以连续用两次，它也不会退化成惜字如金。
 
-## Where it fits
+## 它在整体中的位置
 
-You can use `wait-what` at any point, in any conversation, inside any other skill. It repairs one message after the fact. The real fix is a shared language agreed upfront, and that is [grill-with-docs](https://aihero.dev/skills-grill-with-docs): a [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) session that runs [domain-modeling](https://aihero.dev/skills-domain-modeling) as it goes, so it records the words you both use in your `GLOSSARY.md`. If you're unsure which skill fits the moment, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+你可以在任何时刻、任何对话里、任何其他 skill 之内使用 `wait-what`。它事后修补一条消息。真正的解决办法是事先商定好的共享语言，那就是 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)：一场 [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) 会话，边走边运行 [domain-modeling](https://aihero.dev/skills-domain-modeling)，它会把你们双方使用的词记录进你的 `GLOSSARY.md`。如果你拿不准此刻该用哪个 skill，[ask-matt](https://aihero.dev/skills-ask-matt) 会为你指路。

@@ -1,109 +1,109 @@
-## What it does
+## 它做什么
 
-`triage` works through the issues on your project's tracker. It moves each one through a small state machine of **triage roles** (a category role and a state role). Each issue ends as an agent-ready brief, a specific question for the reporter, or a closed issue with a recorded reason.
+`triage` 会处理你项目 issue tracker 上的 issue。它让每个 issue 走过一个小型状态机，其中是各种 **triage 角色**（一个类别角色和一个状态角色）。每个 issue 最终会落在三种结果之一：一份 agent-ready 的 brief，一个给报告者的具体问题，或一个已经关闭并记录原因的 issue。
 
-It is only for issues **you didn't create**. That means raw bug reports, incoming feature requests, or an external pull request that arrived unannounced: work that came into the tracker from outside, in whatever shape the reporter left it. [Tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) from [to-tickets](https://aihero.dev/skills-to-tickets) are already agent-ready, so if you run `triage` over them, you waste the work. The rule is simple: `/triage` is only for incoming issues, not for issues you created yourself.
+它只适用于**不是你创建的** issue。也就是说：原始的 bug 报告、外来的功能请求，或者一份未经预告就出现的外部 pull request，都是从外部进入 tracker 的工作，无论报告者把它留成什么形态。[任务（ticket）](https://www.aihero.dev/ai-coding-dictionary/ticket) 来自 [to-tickets](https://aihero.dev/skills-to-tickets)，已经是 agent-ready，所以如果你对它们运行 `triage`，就浪费了这份工作。规则很简单：`/triage` 只用于外来的 issue，不用于你自己创建的 issue。
 
-It also differs from labelling by hand because it recommends and then waits. It gives you its category and state call with reasoning, plus what it found in the codebase, and applies nothing until you tell it to.
+它也和手动打 label 不同，因为它先给出建议，然后等待。它会告诉你它对类别和状态的判断及理由，以及它在代码库里发现的东西，在你发话之前不会应用任何东西。
 
-## When to reach for it
+## 何时使用
 
-You invoke this by typing `/triage` and then describing what you want in plain language. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own. Examples: "Show me anything that needs my attention", "let's look at #42", "move #42 to ready-for-agent".
+输入 `/triage`，然后用平实的语言描述你想要什么，就能调用它。[agent](https://www.aihero.dev/ai-coding-dictionary/agent) 不会自己主动使用它。例如：“Show me anything that needs my attention”、“let's look at #42”、“move #42 to ready-for-agent”。
 
-| What you have | Where to go |
+| 你手上有什么 | 该去哪里 |
 | --- | --- |
-| A tracker full of raw reports from other people | `/triage` |
-| A rough idea of your own, nothing written down | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
-| A settled conversation to turn into a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](https://aihero.dev/skills-to-spec) |
-| A spec to split into agent-ready tickets | [to-tickets](https://aihero.dev/skills-to-tickets) |
-| A confirmed bug that needs a root cause, not a label | [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) |
+| 一个塞满别人原始报告的 tracker | `/triage` |
+| 你自己有一个粗略的想法，还没写下来 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
+| 一场已经谈妥、要转成 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 的对话 | [to-spec](https://aihero.dev/skills-to-spec) |
+| 一份要拆成 agent-ready 任务（ticket）的 spec | [to-tickets](https://aihero.dev/skills-to-tickets) |
+| 一个已经确认、需要找根因而非打 label 的 bug | [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) |
 
-## Prerequisites
+## 前置条件
 
-`triage` reads and writes your issue tracker, so [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) must first configure that tracker and its label vocabulary. The role names below are **canonical**. The label strings in your tracker may differ, and setup provides the mapping. If your tracker already uses the canonical names exactly, you have nothing to map and nothing to set up.
+`triage` 会读写你的 issue tracker，所以必须先由 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 配置好该 tracker 及其 label 词汇表。下文中的角色名称是**规范名**（canonical）。你 tracker 里的 label 字符串可能与此不同，setup 会提供映射。如果你的 tracker 已经一字不差地使用了这些规范名，那你就既不需要映射，也不需要配置。
 
-The tracker config also decides whether external pull requests count as a request surface, and who counts as external. That flag is off by default, and setup no longer asks about it. To bring PRs into scope, turn it on in `docs/agents/issue-tracker.md`.
+tracker 的配置还决定外部 pull request 是否算作 request surface，以及谁算作外部。这个开关默认关闭，setup 也不再询问它。要把 PR 纳入范围，请在 `docs/agents/issue-tracker.md` 里打开它。
 
-## The state machine
+## 状态机
 
-Every triaged item ends with exactly one category role and one state role. There are two categories: `bug` (something is broken) and `enhancement` (new feature or improvement). There are five states:
+每个经过 triage 的条目最后都恰好带有一个类别角色和一个状态角色。类别有两个：`bug`（某样东西坏了）和 `enhancement`（新功能或改进）。状态有五个：
 
-| State | Means |
+| 状态 | 含义 |
 | --- | --- |
-| `needs-triage` | You need to evaluate it. An unlabelled issue normally lands here first. |
-| `needs-info` | Waiting on the reporter. Returns to `needs-triage` when they reply. |
-| `ready-for-agent` | Fully specified, with an agent brief attached. An [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) agent can take it. |
-| `ready-for-human` | The same brief, plus why an agent can't do it: judgment, external access, manual testing. |
-| `wontfix` | Closed, with the reason recorded. |
+| `needs-triage` | 需要你来评估。没有 label 的 issue 通常先落在这里。 |
+| `needs-info` | 等待报告者。对方回复后回到 `needs-triage`。 |
+| `ready-for-agent` | 已经完整说明，并附有一份 agent brief。一个 [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) agent 可以接手。 |
+| `ready-for-human` | 同样的 brief，再加上 agent 为什么做不了：判断、外部访问、手动测试。 |
+| `wontfix` | 已关闭，并记录了原因。 |
 
-That is the whole vocabulary. The rule of exactly one state role per item keeps the queries simple. The states are also the most-requested area of the [skill](https://www.aihero.dev/ai-coding-dictionary/skill). Users have asked for a state for work that is specified but blocked on another issue, a `deferred` state for work that waits on a future trigger, and a terminal `implemented` state. None of those has shipped. See the questions below.
+这就是全部的词汇。每条恰好一个状态角色的规则让查询保持简单。状态也是这个 [skill](https://www.aihero.dev/ai-coding-dictionary/skill) 中被要求最多的地方。用户要求过：给已说明清楚但被另一个 issue 阻塞的工作一个状态；给等待未来触发的工作一个 `deferred` 状态；以及一个终态 `implemented`。这些都没有发布。见下面的问题。
 
-`wontfix` has three cases. The difference matters because only one of them writes to the knowledge base:
+`wontfix` 有三种情况。区分它们很重要，因为只有其中一种会写入知识库：
 
-| Why you're closing it | What happens |
+| 你为什么关闭它 | 会发生什么 |
 | --- | --- |
-| Already implemented | A comment that points to where the feature already lives. Nothing goes into `.out-of-scope/`, because it's a built feature, not a rejected one, and a file there would break the dedup checks. |
-| Rejected bug | Polite explanation, then close. |
-| Rejected enhancement | A file in `.out-of-scope/`, linked from the closing comment, then close. |
+| 已经实现 | 一条评论，指向该功能现在所在的位置。不要在 `.out-of-scope/` 里写任何东西，因为它是已经构建好的功能，不是被拒绝的请求，放在那里的文件会破坏去重检查。 |
+| 被拒绝的 bug | 礼貌地解释，然后关闭。 |
+| 被拒绝的 enhancement | 在 `.out-of-scope/` 里写一个文件，从关闭评论链接过去，然后关闭。 |
 
-`.out-of-scope/` holds one markdown file per rejected **concept**, not per issue. Each file is a short design document, not a database row. It says what was rejected, why, and lists every issue that asked for it. `triage` reads the whole directory before it evaluates anything. It matches by concept, not keyword, so "night theme" matches `dark-mode.md`. When it finds a match, it shows you the old decision and asks if you still agree with it, instead of arguing the request again from the start.
+`.out-of-scope/` 里每个被拒绝的**概念**对应一个 markdown 文件，而不是每个 issue 一个。每个文件是一份简短的设计文档，不是数据库中的一行。它说明被拒绝的是什么、为什么被拒绝，并列出所有提出过这个需求的 issue。`triage` 在评估任何东西之前会先读整个目录。它按概念匹配，而不是按关键词，所以 “night theme” 能匹配到 `dark-mode.md`。找到匹配时，它会向你展示旧的决定，并问你是否仍然同意，而不是从头再争论一遍这个请求。
 
-## Verify before you brief
+## 先核实，再写 brief
 
-Before any [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling), `triage` checks that the claim holds. For a bug, it reproduces it from the reporter's steps. For a PR, it checks out the branch and runs the relevant tests. Then it reports one of three results:
+在任何 [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) 之前，`triage` 会检查这个说法是否成立。对 bug，它按报告者的步骤复现。对 PR，它检出该分支并运行相关测试。然后报告三种结果之一：
 
-- Confirmed, with the code path.
-- Failed to reproduce.
-- Not enough detail to try. This is the strongest `needs-info` signal there is.
+- 已确认，并附上代码路径。
+- 复现失败。
+- 细节不足，无法尝试。这是最强的 `needs-info` 信号。
 
-In the same pass, it runs two more checks against the codebase. The **redundancy** check asks if the feature is already implemented, and searches by domain concept, not by the reporter's wording. The **prior rejection** check asks if `.out-of-scope/` already says no. Both checks are cheap, and a hit on either produces a `wontfix`.
+同一轮里，它还会针对代码库做另外两项检查。**冗余**检查问这个功能是否已经实现，并按领域概念而不是报告者的措辞去搜索。**先前拒绝**检查问 `.out-of-scope/` 是否已经说过不行。两项检查成本都很低，任何一项命中都会产生一个 `wontfix`。
 
-All of this work makes one artifact good: the **agent brief**. This is the structured comment that `triage` posts when an issue moves to `ready-for-agent`. After `triage` posts it, the brief is the contract and the original report is only context. Briefs are **durable** rather than precise, because an issue can sit in `ready-for-agent` for weeks while the code changes. So a brief names types, signatures and behavioural contracts, and never file paths or line numbers. A confirmed reproduction makes a much stronger brief than a guess.
+所有这些工作都是为了做好一样产物：**agent brief**。这是 issue 移到 `ready-for-agent` 时 `triage` 发布的结构化评论。`triage` 发布之后，brief 就是契约，原始报告只是 context。brief 追求的是**持久**而不是精确，因为 issue 可能在 `ready-for-agent` 中停留数周，而代码会变。所以 brief 会写类型、签名和行为契约，绝不写文件路径或行号。经过确认的复现，能写出一份比猜测强得多的 brief。
 
-## A PR is an issue with attached code
+## PR 就是附加了代码的 issue
 
-If the tracker treats external pull requests as a request surface, they go through the same machine, with the same categories, states and transitions. The states apply to the diff. `ready-for-agent` means a brief is attached and an agent should take the next step on the code. `ready-for-human` means a person can merge it. A brief on a PR describes what is left to do to the existing diff, not how to build the thing from nothing.
+如果 tracker 把外部 pull request 当作 request surface，它们就走同一个状态机，使用相同的类别、状态和转换。这些状态对应的是 diff。`ready-for-agent` 表示 brief 已附上，并且 agent 应该对代码采取下一步。`ready-for-human` 表示某个人可以合并它。PR 上的 brief 描述的是现有 diff 还剩下什么要做，而不是怎样从零开始把东西做出来。
 
-Discovery shows only *external* PRs, because a collaborator's in-progress branch is not triage work. That filter applies only to discovery. If you name a PR explicitly, `triage` handles it, whoever wrote it.
+发现阶段只显示*外部* PR，因为协作者正在进行的 branch 不属于 triage 工作。这个筛选只适用于发现阶段。如果你明确说出了一个 PR，不论作者是谁，`triage` 都会处理它。
 
-## Common questions
+## 常见问题
 
-**I ran `/to-spec` and `/to-tickets`, and now those tickets are sitting there untriaged. Do I run `/triage` over them?**
-No. They are already agent-ready. `to-tickets` applies the `ready-for-agent` label when it publishes them, so an AFK runner picks them up without another pass. The user who hit this had run the spec flow and seen `needs-triage` on the output, and their AFK runner ignored everything. `triage` is the on-ramp for work that arrives from outside. The spec flow is the lane for work you start yourself. The two meet at `ready-for-agent`, not before.
+**我运行了 `/to-spec` 和 `/to-tickets`，现在那些任务（ticket）就放在那里没有被 triage。我要对它们运行 `/triage` 吗？**
+不用。它们已经是 agent-ready。`to-tickets` 在发布时会给它们应用 `ready-for-agent` label，所以 AFK runner 不用再走一轮就能接走它们。遇到这个问题的用户跑完 spec flow 后，看到输出上是 `needs-triage`，他们的 AFK runner 就把所有东西都忽略了。`triage` 是处理外来工作的入口。spec flow 是你自己发起的工作的通道。两者在 `ready-for-agent` 汇合，不会更早。
 
-**Is `triage` still relevant now that there's a `to-spec` → `to-tickets` → `implement` flow?**
-Only if you have inbound work. `triage` is older than that flow and does a different job: it handles reports other people filed. If everything in your tracker came from your own planning, you will rarely use it. If you maintain anything public, or your team files bugs to you, it is where that work starts. The main use is open-source repos that take issues from external contributors.
+**既然现在有了 `to-spec` → `to-tickets` → `implement` 流程，`triage` 还有意义吗？**
+只有当你有外来工作时才用得上。`triage` 比那条流程更早，做的也是不同的事：它处理别人提交的报告。如果你 tracker 里的一切都来自你自己的规划，你会很少用到它。如果你维护任何公开的东西，或者你的团队会向你提 bug，那么这类工作就从这里开始。主要用途是接收外部贡献者 issue 的开源 repo。
 
-**The agent tried to apply `ready-for-agent` and `gh` said the label doesn't exist.**
-This is a known open bug ([#616](https://github.com/mattpocock/skills/issues/616)). `setup-matt-pocock-skills` writes the label vocabulary into `docs/agents/triage-labels.md`, but does not create the labels in your tracker. Create the five state labels and two category labels yourself, once, with `gh label create` or the tracker's UI, and the error stops. The issue links to a community fix branch that has not been merged.
+**agent 尝试应用 `ready-for-agent`，`gh` 说这个 label 不存在。**
+这是一个已知的未解决 bug（[#616](https://github.com/mattpocock/skills/issues/616)）。`setup-matt-pocock-skills` 会把 label 词汇表写进 `docs/agents/triage-labels.md`，但不会在你的 tracker 里创建这些 label。你自己用 `gh label create` 或 tracker 的 UI 一次性创建五个状态 label 和两个类别 label，错误就会消失。该 issue 链接到一个尚未合并的社区修复分支。
 
-**Five states aren't enough. What about blocked, or deferred, or implemented?**
-This is the most-filed gap on the skill. It comes in three forms:
+**五个状态不够用。blocked、deferred 或 implemented 呢？**
+这是这个 skill 被提交次数最多的缺口。它有三种形式：
 
-- An issue that is fully specified but waits on another issue to close ([#139](https://github.com/mattpocock/skills/issues/139)). The reporter said `ready-for-agent` is "technically true" there but misleading, so an agent picks it up and gets stuck.
-- Future work that is intended but waits on a trigger, so it is not actionable yet ([#297](https://github.com/mattpocock/skills/issues/297)).
-- A terminal state for "implemented, awaiting verification". Without it, an AFK runner can queue finished tickets again.
+- 一个已经完整说明、但要等另一个 issue 关闭的 issue（[#139](https://github.com/mattpocock/skills/issues/139)）。报告者说在这种情况下 `ready-for-agent` “技术上没错”，却有误导性，agent 会接走它然后卡住。
+- 已经打算做、但要等某个触发条件的未来工作，所以目前还不可执行（[#297](https://github.com/mattpocock/skills/issues/297)）。
+- 一个表示 “已实现，等待验证” 的终态。没有它，AFK runner 会再次把已经完成的任务（ticket）排进队列。
 
-The blocked case is accepted as real, but the name is undecided (`blocked` versus `paused`). None of it has shipped. As a workaround, people add a repo-local extra label next to the category. The state slot then holds an accurate value, but the skill does not know about the extra label. One community fork goes further and adds `needs-slicing`, `tracking` and effort labels. That works, but it belongs to that fork, not to the skill.
+blocked 的情况被承认是真的，但名字还没定（`blocked` 还是 `paused`）。这些都没有发布。变通的做法是：人们在类别旁边加一个 repo 本地的额外 label。这样状态那一格就填上了准确的值，但这个 skill 并不知道那个额外的 label。有一个社区 fork 更进一步，加了 `needs-slicing`、`tracking` 和 effort label。那确实管用，但那是那个 fork 的做法，不属于这个 skill。
 
-**How is this different from `/diagnosing-bugs`?**
-The verification step here is shallow on purpose. It answers "is this real, and roughly where does it live", and does not look for a root cause. If a bug does not reproduce from the reporter's steps in a few minutes, use `needs-info`, or use [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs) if you want to investigate it now. Neither skill's text mentions the other yet. A user reported that gap, and it is still open.
+**它和 `/diagnosing-bugs` 有什么区别？**
+这里的验证步骤故意做得很浅。它回答的是 “这是真的吗，大概在哪里”，不去找根因。如果一个 bug 不能按报告者的步骤在几分钟内复现，就用 `needs-info`；如果你想现在调查，就用 [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs)。两个 skill 的文本目前都还没提到对方。有用户报告了这个缺口，它至今仍未解决。
 
-**Can I point it at my whole backlog and let it run?**
-You can ask, but watch what it reads. The "show what needs attention" pass is a cheap listing for *selection*. You pick one issue, and then `triage` gathers full [context](https://www.aihero.dev/ai-coding-dictionary/context) on that issue. If you run it across twenty issues at once, the agent can use that cheap listing as its only evidence without telling you. The listing returns issue bodies but not comments. One user hit exactly this. Three issues already had a comment that said "already fixed, recommend closing", and all three got new agent briefs instead. For a bulk pass, say explicitly that it must read the comments on each issue.
+**我可以拿整个 backlog 指给它，然后让它自己跑吗？**
+你可以这么要求，但要注意它读的是什么。“展示需要关注的内容”那一轮只是用于*筛选*的廉价列表。你挑一个 issue，然后 `triage` 才去收集这个 issue 的完整 [context](https://www.aihero.dev/ai-coding-dictionary/context)。如果你一次跑二十个 issue，agent 可能把这份廉价列表当作唯一的证据，而且不会告诉你。这个列表会返回 issue 正文，但不返回评论。有一位用户正好遇到了这种情况：三个 issue 早就有评论说 “已经修好，建议关闭”，结果三个都收到了新的 agent brief。做批量处理时，要明确说明它必须读每个 issue 的评论。
 
-**Does it work with Linear, or anything other than GitHub Issues?**
-Yes. The tracker is config, not a hard-coded assumption. People run it against Linear (through the `linear` CLI), GitLab, and plain markdown files under `.scratch/`. A common split is Linear for issues and planning, and GitHub for code and PRs. Skills that say "issue tracker" then map to Linear, and skills that say "PR" map to GitHub. The local-markdown tracker has an open template bug: the generated file can contain the acceptance criteria twice, once at the top level and once inside the agent brief ([#200](https://github.com/mattpocock/skills/issues/200)).
+**它能用于 Linear，或 GitHub Issues 之外的其他系统吗？**
+能。tracker 是配置，不是写死的假设。人们在 Linear（通过 `linear` CLI）、GitLab，以及 `.scratch/` 下的普通 markdown 文件上运行它。一种常见分工是 Linear 管 issue 和规划，GitHub 管代码和 PR。这时说 “issue tracker” 的 skill 就映射到 Linear，说 “PR” 的 skill 就映射到 GitHub。本地 markdown tracker 有一个未解决的模板 bug：生成的文件里验收标准可能出现两次，一次在顶层，一次在 agent brief 里面（[#200](https://github.com/mattpocock/skills/issues/200)）。
 
-## It's working if
+## 它正常工作的标志
 
-- Every item it touches ends with exactly one category role and one state role, never zero, and never two conflicting states.
-- It gives you a recommendation with reasoning and stops. It does not relabel the issue and move on.
-- It reproduced the bug, or checked out and ran the PR, before anything reached `ready-for-agent`.
-- The briefs it writes name types and behaviours, and contain no file paths and no line numbers.
-- When a request you rejected six months ago comes back, it tells you and quotes the old reason instead of triaging it again.
-- Every comment it posts starts with `> *This was generated by AI during triage.*`
+- 它经手的每个条目最后都恰好有一个类别角色和一个状态角色，绝不会是零个，也绝不会是两个互相冲突的状态。
+- 它给出带理由的建议，然后就停下。它不会改完 issue 的 label 就走。
+- 在任何东西到达 `ready-for-agent` 之前，它已经复现了 bug，或者检出并运行了 PR。
+- 它写的 brief 会写明类型和行为，不包含文件路径，也不包含行号。
+- 你六个月前拒绝过的请求再次出现时，它会告诉你，并引述当初的理由，而不是重新 triage 一遍。
+- 它发布的每条评论都以 `> *This was generated by AI during triage.*` 开头。
 
-## Where it fits
+## 它在整体中的位置
 
-`triage` is an **on-ramp**, not a step in the main chain. The main flow starts from an idea you had (grill, spec, tickets, implement, review). `triage` is the parallel lane for work that came from someone else. Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it. [implement](https://aihero.dev/skills-implement) picks that up the same way it picks up a ticket from [to-tickets](https://aihero.dev/skills-to-tickets). When a request needs more detail before `triage` can brief it, `triage` runs [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) together, one round of questions at a time, so it records decisions in `GLOSSARY.md` and the ADRs as you make them. When you're not sure which lane you are in, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+`triage` 是一条**入口**，不是主链中的一步。主流程从你自己的想法开始（grill、spec、任务（ticket）、implement、review）。`triage` 是并行的另一条通道，处理来自别人的工作。两条通道最后到同一个地方：一个打了 `ready-for-agent` label、带 brief 的 issue。[implement](https://aihero.dev/skills-implement) 接手它的方式，和接手来自 [to-tickets](https://aihero.dev/skills-to-tickets) 的任务（ticket）一样。当一个请求需要更多细节才能让 `triage` 写出 brief 时，`triage` 会同时运行 [grilling](https://aihero.dev/skills-grilling) 和 [domain-modeling](https://aihero.dev/skills-domain-modeling)，一次只问一轮问题，这样你在做决策时，它会把决策记录到 `GLOSSARY.md` 和 ADRs 里。当你不确定自己走的是哪条通道时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为你指路。

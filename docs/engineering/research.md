@@ -1,73 +1,73 @@
-## What it does
+## 它做什么
 
-`research` answers a question by reading the sources that own the answer, then leaves a cited Markdown file in the repo. It works only from **[primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source)**: official docs, source code, specs, first-party APIs. It follows every claim back to the source that owns it, so it will not repeat a blog post's account of an API when the API's own docs are reachable.
+`research` 通过阅读对答案负责的来源来回答一个问题，然后在仓库里留下一份带引用的 Markdown 文件。它只依据**[一手来源](https://www.aihero.dev/ai-coding-dictionary/primary-source)**工作：官方文档、源代码、规范、第一方 API。它把每一条说法追到负责它的来源，所以当 API 自己的文档可以访问时，它不会重复某篇博客对 API 的说法。
 
-It does not answer you in the conversation. The output is a file, written where the repo already keeps such notes, with a link on each claim. You get a document you can react to, hand to another agent, or throw away, rather than an answer that is gone when the [session](https://www.aihero.dev/ai-coding-dictionary/session) ends.
+它不会在对话里回答你。产出是一个文件，写在仓库已经放这类笔记的地方，每条说法上都带一个链接。你得到的是一份可以回应、可以交给另一个 agent、也可以扔掉的文件，而不是一个 [session](https://www.aihero.dev/ai-coding-dictionary/session) 结束就消失的答案。
 
-## When to reach for it
+## 何时使用
 
-Type `/research`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task turns into reading legwork.
+输入 `/research`，或当一项任务变成阅读的跑腿活时，[agent](https://www.aihero.dev/ai-coding-dictionary/agent) 会自动使用它。
 
-Reach for it when the next step is *finding something out* from outside the working directory (how a third-party API behaves, what a spec says, whether a version claim holds), and you'd rather not stall your own thread doing the reading. What you need decides which skill:
+当下一步是*从工作目录之外查清一件事*（某个第三方 API 的行为、某份规范怎么说、某个版本说法是否成立），而你不愿意让自己的主线停下来做阅读时，就用它。你需要的东西决定用哪个 skill：
 
-| What you need | Reach for |
+| 你需要什么 | 使用 |
 | --- | --- |
-| An external fact a decision is waiting on | `research` |
-| A decision made *with* you, by interview | [grilling](https://aihero.dev/skills-grilling) |
-| A durable architecture decision, written into `GLOSSARY.md` and ADRs | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
-| To find out whether an approach works in your codebase | [prototype](https://aihero.dev/skills-prototype) |
-| A plan too big to hold in one session | [wayfinder](https://aihero.dev/skills-wayfinder) |
+| 一个决定正在等待的外部事实 | `research` |
+| 通过访谈和你*一起*做出的决定 | [grilling](https://aihero.dev/skills-grilling) |
+| 要写进 `GLOSSARY.md` 和 ADR 的持久架构决定 | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
+| 想弄清一种做法在你的代码库里是否行得通 | [prototype](https://aihero.dev/skills-prototype) |
+| 大到一次 session 装不下的计划 | [wayfinder](https://aihero.dev/skills-wayfinder) |
 
-The line between `research` and `grill-with-docs` is the **shelf life of what comes back**. Research produces short-lived facts, such as what this library's auth mechanism does as of this week. An ADR records a decision you keep. If what you are producing is a decision rather than a fact, you are [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling), not researching.
+`research` 与 `grill-with-docs` 的分界线是**拿回来的东西的保质期**。research 产出的是短命的事实，例如这个库的认证机制截至本周是什么样。ADR 记录的是你长期保留的一个决定。如果你产出的是一个决定而不是一个事实，你是在 [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling)，而不是在 research。
 
-## Delegated legwork
+## 委派的跑腿活
 
-The reading runs as a **background agent**. You keep working while it follows each claim to its primary source, writes one Markdown file, and reports back. Research is legwork you delegate, not thinking you outsource. You get a document to grill, plan, or design against, and you still make the decision.
+阅读以**后台 agent** 的方式运行。你可以继续工作，它去把每条说法追到一手来源、写一份 Markdown 文件，然后回来报告。research 是你委派出去的跑腿活，不是外包出去的思考。你得到一份可以用来盘问、规划或设计的文档，决定仍然由你来做。
 
-Nothing stops the background agent from spawning another background agent of its own. This is the skill's best-documented problem.
+没有任何东西阻止这个后台 agent 再生成自己的后台 agent。这是这个 skill 记录得最充分的问题。
 
-The repo decides where the file goes, not the skill. It follows whatever convention already exists for notes. If there is none, it picks a sensible place and tells you where. It writes one file per run.
+文件放在哪里由仓库决定，不是由 skill 决定。它遵循现有的笔记约定。如果没有约定，它会选一个合适的地方并告诉你。每次运行写一个文件。
 
-## Common questions
+## 常见问题
 
-**It spawned a second research agent. Is that meant to happen?**
+**它又生成了一个 research agent。这正常吗？**
 
-No. This is an open bug, [issue #530](https://github.com/mattpocock/skills/issues/530). The skill tells its caller to spin up a background agent but does not restrict the agent type. So the caller spawns a `general-purpose` agent, which has the `Agent` tool and the same instructions, and follows them again. One reporter measured a single research task costing roughly 450k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) across three overlapping runs, and the duplicate finished half an hour later where the user could not see it. It also happens outside Claude Code. Users confirmed the same nesting in Codex with GPT-5.6-sol. There is no shipped fix. Users have patched their own installed copy with a line telling an agent that is already a [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) to do the work itself, That helps, but it is only an instruction, not a structural fix. After you invoke the skill, watch your background task list and stop the duplicate.
+不正常。这是一个未修复的 bug，[issue #530](https://github.com/mattpocock/skills/issues/530)。这个 skill 让它的调用者启动一个后台 agent，但没有限定 agent 的类型。于是调用者生成了一个 `general-purpose` agent，它拥有 `Agent` 工具和同样的指令，于是又把指令执行了一遍。一位报告者测算，在一次研究任务里，三个相互重叠的运行花了大约 450k [tokens](https://www.aihero.dev/ai-coding-dictionary/token)，重复的那个在半小时后才结束，用户在界面上看不到。这种情况在 Claude Code 之外也会发生。用户确认在 Codex 搭配 GPT-5.6-sol 时也有同样的嵌套。没有已发布的修复。用户给自己的安装副本打了一个补丁，加一句告诉已经是 [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) 的 agent 自己去干活。这有帮助，但只是指令，不是结构性的修复。调用这个 skill 之后，盯着后台任务列表，把重复的那个停掉。
 
-The opposite failure also happens. If your own global instructions forbid an agent from re-delegating work, the background agent declines the task, and the skill does nothing without telling you.
+反过来的失败也会发生。如果你自己的全局指令禁止 agent 再把工作委派出去，后台 agent 会拒绝这项任务，然后 skill 什么都不做，也不告诉你。
 
-**Where should the file live, and should I commit it?**
+**文件应该放在哪里，我要不要提交它？**
 
-The skill puts the file where the repo already keeps notes and has no further opinion. The community view is mostly settled: keep ADRs, not research files. One Discord thread on this question put it most clearly: "ADRs yes. Everything else archive or delete after done. It otherwise becomes cruft of work and can poison future repo reads if you've drifted away from the spec/research." A research file records what was true on the day it was written, so a stale one is worse than none. On balance, these files don't belong in git, and there is no standard home for them. People use Obsidian, a separate knowledge repo, or the issue tracker instead.
+这个 skill 把文件放在仓库已有笔记的地方，此外没有别的意见。社区的看法大体上已有定论：留 ADR，不留 research 文件。一个 Discord 讨论串把这个问题说得最清楚：“ADR 可以。其余的在完成后归档或删除。否则它会变成工作的残渣，如果你已经偏离了 spec/research，还会毒害以后的仓库阅读。” 一份 research 文件记录的是写它那天为真的事，所以过时的比没有还糟。总的来说，这些文件不该进 git，也没有标准的存放位置。人们改用 Obsidian、单独的知识仓库，或者 issue tracker。
 
-**What counts as a "high-trust" primary source, and who decides?**
+**什么算“高可信”的一手来源，由谁来决定？**
 
-The [model](https://www.aihero.dev/ai-coding-dictionary/model) does. The skill names the *kinds* of source that qualify (official docs, source code, specs, first-party APIs), and there is no allowlist, no domain gate, and no verification pass. This was the loudest objection when the skill was first proposed, and nobody has answered it publicly: "Five research subagents pointed at junk just gives you five confident wrong answers faster. How are you gating what counts as high-trust sources?" Your only protection is the citation on each claim. Follow two or three of them. If they land on a summary of the thing rather than the thing, the run failed.
+由 [model](https://www.aihero.dev/ai-coding-dictionary/model) 决定。这个 skill 列出了符合条件的一手来源的*种类*（官方文档、源代码、规范、第一方 API），没有白名单，没有域名门槛，也没有核验环节。这是这个 skill 最初被提出时最响亮的反对意见，而至今没有人在公开场合回答它：“五个 research subagent 指向垃圾，只会让你更快拿到五个自信的错误答案。你如何把关什么算高可信来源？” 你唯一的保护是每条说法上的引用。去追其中两三条。如果它们落在关于某件事的摘要上而不是那件事本身，这次运行就算失败了。
 
-**Does a later session reuse what an earlier run found?**
+**后来的 session 会复用先前运行找到的东西吗？**
 
-No. Nothing loads a past research file automatically. The file stays in the repo until a human or a skill points at it. This was the strongest early challenge to the design: "the value's the markdown becoming context the agent re-reads later, not the fetch itself. A write-once dead file is just a fancy search." The shipped skill does not solve it. In practice, the file is useful only when you feed it into the next step yourself: attach it to a spec, quote it into a grilling session, point a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) at it.
+不会。没有任何东西会自动加载过去的 research 文件。文件会留在仓库里，直到有人或某个 skill 指向它。这是对早期设计最有力的质疑：“价值在于 Markdown 变成 agent 之后会重读的上下文，而不是抓取本身。一份写完就死的文件，不过是花哨的搜索。” 已发布的 skill 没有解决这一点。实际上，只有你自己把它喂给下一步时，这个文件才有用：把它附到 spec 上，引用进一场 grilling session，或者让一个 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) 指向它。
 
-**Why not just ask the agent to go read the docs?**
+**为什么不直接让 agent 去读文档？**
 
-You can, and a two-line prompt saying exactly that was the practice this skill replaced. The skill gives you two things the prompt does not. It runs in the background, so your session's [context](https://www.aihero.dev/ai-coding-dictionary/context) stays clean. And the primary-source constraint and the cited-file output are the same every time, rather than depending on how you phrased the prompt. Compared with a [harness](https://www.aihero.dev/ai-coding-dictionary/harness)'s own deep-research mode, the difference is the file and the primary-source rule, not the search. If a two-line prompt gets you what you need on a small question, use the two-line prompt.
+可以，而且一句说到点上的两行 prompt 正是这个 skill 取代的做法。这个 skill 给你两样 prompt 给不了的东西。它在后台运行，你 session 的 [context](https://www.aihero.dev/ai-coding-dictionary/context) 保持干净。而且一手来源的约束和带引用的文件产出每次都是一样的，而不是取决于你怎么措辞这个 prompt。和一个 [harness](https://www.aihero.dev/ai-coding-dictionary/harness) 自带的 deep-research 模式相比，差别在于那份文件和一手来源的规则，而不是搜索。如果在一个小问题上，两行 prompt 就能拿到你需要的，就用两行 prompt。
 
-**When does it stop reading?**
+**它什么时候停止阅读？**
 
-The skill has no stopping criterion. This shows up as two complaints that look opposite but have the same cause: agents that go far too deep, and agents that cover a topic broadly but miss the one detail that mattered. One practitioner put it as "deep-research skills are a bit too deep sometimes. And telling an agent to research usually results in missing crucial details." You have to set the scope. A narrow, answerable question (one API, one behaviour, one version claim) comes back far better than "research X".
+这个 skill 没有停止标准。它表现为两种看起来相反、其实同因的抱怨：有的 agent 钻得太深，有的 agent 广泛覆盖了主题却漏掉那个真正要紧的细节。一位实践者的说法是：“deep-research skill 有时候太深了。而且叫 agent 去做 research，通常结果就是漏掉关键细节。” 你得自己设定范围。一个狭窄、可回答的问题（一个 API、一种行为、一个版本说法）会比“research X”好得多。
 
-**`/wayfinder` created research tickets. Do I resolve those myself?**
+**`/wayfinder` 创建了 research 任务。那些要我自己解决吗？**
 
-No, it now fires them for you. In the unreleased changes since v1.1, a charting session spawns one `/research` subagent per research ticket and runs them in parallel. Each one records its findings on a throwaway `research/<name>` branch, with a [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer) from the ticket. Research tickets are the one exception to wayfinder's one-ticket-per-session rule, because they are [AFK](https://www.aihero.dev/ai-coding-dictionary/afk): nothing waits on you. One known problem: deleting the branch later breaks the context pointers in the tickets.
+不用，它现在会替你发起。在 v1.1 以来未发布的改动里，一个 charting session 会为每个 research 任务生成一个 `/research` subagent，并并行运行它们。每个 subagent 把发现记在一个一次性的 `research/<name>` branch 上，并从任务处带一个 [context pointer](https://www.aihero.dev/ai-coding-dictionary/context-pointer) 过去。research 任务是 wayfinder 的“每个 session 一个任务”规则的唯一例外，因为它们是 [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) 的：没有东西在等你。一个已知问题：之后删除这个 branch 会弄坏任务里的 context pointer。
 
-## It's working if
+## 它正常工作的标志
 
-- Your own session keeps going. If you are sitting watching it read, the delegation didn't happen.
-- Exactly one new background task appears. A second one with a near-identical name is the nesting bug.
-- One new Markdown file shows up, in the folder the repo already uses for notes, and the agent tells you the path.
-- Every claim in it carries a link, and following two at random lands you on an official doc, a spec, or the source file itself, not on someone's write-up of it.
-- You can make the decision you were stuck on from the file alone, without going back to the sources yourself.
+- 你自己的 session 继续往前走。如果你正坐在那儿看它读，说明委派没有发生。
+- 恰好出现一个新的后台任务。出现第二个名字几乎相同的，就是嵌套 bug。
+- 恰好出现一个新的 Markdown 文件，就在仓库已经用来放笔记的文件夹里，agent 会告诉你路径。
+- 里面的每一条说法都带有链接，随便挑两条跟下去，会落到官方文档、规范或源文件本身，而不是某人的转述。
+- 只看这份文件就能做出你之前卡住的那个决定，不用自己再回去查来源。
 
-## Where it fits
+## 它在整体中的位置
 
-`research` is a reach-for-it-anytime standalone. It feeds the thinking skills and is not a step in the build chain. You take its file *into* the flow. [grilling](https://aihero.dev/skills-grilling) and [grill-with-docs](https://aihero.dev/skills-grill-with-docs) ask sharper questions when they already have the facts, and [to-spec](https://aihero.dev/skills-to-spec) can synthesise against it. [wayfinder](https://aihero.dev/skills-wayfinder) is the one skill that invokes it directly. It resolves each research ticket on its map with a `/research` subagent. For the whole map, see [ask-matt](https://aihero.dev/skills-ask-matt).
+`research` 是一个随时可用的独立 skill。它给思考类的 skill 提供原料，不是构建链上的一步。你把它的文件*带进*流程里。[grilling](https://aihero.dev/skills-grilling) 和 [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 在手上已有事实时能问出更锋利的问题，[to-spec](https://aihero.dev/skills-to-spec) 可以对着它做综合。[wayfinder](https://aihero.dev/skills-wayfinder) 是唯一直接调用它的 skill。它用 `/research` subagent 解决地图上的每个 research 任务。要了解整张地图，见 [ask-matt](https://aihero.dev/skills-ask-matt)。

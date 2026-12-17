@@ -1,18 +1,18 @@
-# Hard limits on the number of questions during grilling
+# grilling 期间问题数量的硬上限
 
-The `/grill-me` skill (and grilling sessions inside other skills) does not enforce a maximum number of questions. Requests to add a configurable cap or hard ceiling are out of scope.
+`/grill-me` skill（以及其他 skill 内部的 grilling 会话）不强制最大问题数。要求加可配置上限或硬天花板，超出范围。
 
-## Why this is out of scope
+## 为什么超出范围
 
-Grilling is intentionally open-ended. The point is to keep digging until each branch of the decision tree is resolved: some plans need three questions, some need fifty. A fixed cap would either cut off useful exploration on hard problems or feel arbitrary on easy ones.
+grilling 是刻意开放式的。要点是一直挖，直到决策树的每个分支都被解决：有些计划要三个问题，有些要五十个。固定上限要么在难题上砍掉有用的探索，要么在容易的题上显得随意。
 
-If a session feels too long, the right escape hatches already exist:
+如果一次会话感觉太长，正确的出口本来就有：
 
-- The user can stop the session at any time and accept the current state of the plan.
-- The user can tell the model to wrap up, summarise, and move on, since natural-language steering is the intended control surface, not a numeric limit.
+- 用户可以随时停止会话，接受计划当前的状态。
+- 用户可以告诉模型收尾、总结、继续，因为自然语言引导才是预期的控制面，而不是一个数字上限。
 
-Adding a hard cap would also conflate two different failure modes: a model that asks too many questions because the plan is genuinely under-specified (working as intended) vs. a model that asks redundant or low-value questions (a prompt-quality issue, not a quantity issue). The fix for the latter belongs in the skill prompt, not in a counter.
+加硬上限还会把两种不同的失败混为一谈：模型问太多问题是因为计划确实描述不足（按设计正常工作），还是因为模型在问重复或低价值的问题（prompt 质量问题，不是数量问题）。后者的修复属于 skill 的 prompt，不属于一个计数器。
 
-## Prior requests
+## 以往请求
 
-- #44: "Codex just asked me 200 questions"
+- #44：「Codex 刚问了我 200 个问题」

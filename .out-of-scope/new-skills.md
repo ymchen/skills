@@ -1,21 +1,21 @@
-# New skill proposals and contributions
+# 新 skill 的提案与贡献
 
-This repo does not take proposals or contributions for new skills, including ones that arrive with a ready branch or a fork.
+本仓库不接受新 skill 的提案或贡献，包括那些带着现成分支或 fork 来的。
 
-## Why this is out of scope
+## 为什么超出范围
 
-The catalog is the set of skills I use myself every day, and it's deliberately small. Every skill is permanent maintenance surface: it has to stay in step with the others, with the docs pages, with `ask-matt`'s routing map, and with the plugin manifest. The shorter and fewer the skills, the cheaper they are to keep correct.
+这个目录是我自己每天在用的那套 skill，而且是刻意做小的。每个 skill 都是永久的维护面：它要与其他 skill 同步、与文档页同步、与 `ask-matt` 的路由图同步、与 plugin manifest 同步。skill 越短越少，维持正确的成本就越低。
 
-The rule I apply to my own ideas applies here too: if you can compose the behaviour from existing skills, it doesn't get a new skill. Most proposals are a specific workflow built out of grilling, `to-spec`, `to-tickets`, `implement` and friends, and that composition belongs in your own prompts or your own skills.
+我对自己想法用的规则，在这里同样适用：如果某个行为可以由现有 skill 组合出来，它就不会得到一个新 skill。多数提案都是用 grilling、`to-spec`、`to-tickets`、`implement` 等拼出来的特定工作流，而这种组合应该待在你自己的 prompt 或你自己的 skill 里。
 
-You're very welcome to publish a skill yourself. skills.sh makes that straightforward, and nothing here needs to know about it.
+非常欢迎你自己发布 skill。skills.sh 让这件事很直接，这里也不需要知道它。
 
-This covers *new* skills only. A concrete failure in an existing skill is judged against the bar in [`SCOPE.md`](../SCOPE.md) like any other issue.
+这一条只针对**新** skill。现有 skill 里的具体失败，照 [`SCOPE.md`](../SCOPE.md) 里的标准判断，与任何其他 issue 一样。
 
-## Prior requests
+## 以往请求
 
-- #101: "Any skill to iteratively build CONTEXT.md (and ADRs) for a brownfield codebase?"
-- #414: "Add a `handoff-to-pro` skill for generating one-shot prompts for external frontier chat models"
-- #727: "new skill - teach pr"
-- #1051: "Contribution ready: /red-team, the optional pre-implementation spec review from #633"
-- #1166: "Skill proposal: agent-chat-ux for productivity (branch ready on fork)"
+- #101：「有没有 skill 能为棕地代码库迭代地建 CONTEXT.md（和 ADR）？」
+- #414：「加一个 `handoff-to-pro` skill，为外部前沿聊天模型生成一次性 prompt」
+- #727：「新 skill - teach pr」
+- #1051：「贡献已就绪：/red-team，来自 #633 的可选实现前规格评审」
+- #1166：「Skill 提案：productivity 用的 agent-chat-ux（fork 上分支已就绪）」

@@ -1,19 +1,19 @@
-# Grilling through the harness's native question tool
+# 通过 harness 原生提问工具做 grilling
 
-Grilling sessions (`/grilling`, `/grill-me`, `/grill-with-docs`, and grilling inside other skills) ask their questions as plain chat text. Requests to route them through a harness's built-in question UI (Claude Code's `AskUserQuestion`, a host "question tool", a structured or batched questionnaire mode) are out of scope.
+grilling 会话（`/grilling`、`/grill-me`、`/grill-with-docs`，以及其他 skill 内部的 grilling）以普通聊天文本提问。要求把它们改走 harness 内置的提问 UI（Claude Code 的 `AskUserQuestion`、宿主提供的「question tool」、结构化或批量问卷模式），超出范围。
 
-## Why this is out of scope
+## 为什么超出范围
 
-The skills are harness-neutral text. They run in Claude Code, Codex, Copilot, Cursor and anything else skills.sh installs into, and each harness has a different question tool, or none. Naming one harness's tool in the skill means either a harness-specific branch in every grilling skill, or a skill that only works properly in one place.
+skill 是与 harness 无关的文本。它们跑在 Claude Code、Codex、Copilot、Cursor 以及 skills.sh 能装进去的任何地方，而每个 harness 的提问工具都不同，或者根本没有。在 skill 里点名某一家的工具，意味着要么在每个 grilling skill 里加一个 harness 专用分支，要么这个 skill 只在一个地方能正常工作。
 
-The question UI also changes the grilling itself. Structured pickers push the model towards multiple-choice questions with pre-baked answers, which is the opposite of what grilling is for: open questions you answer in your own words, one branch of the decision tree at a time. I've tried the `AskUserQuestion` UI and don't want it in these skills.
+提问 UI 还会改变 grilling 本身。结构化选择器把模型推向带预设答案的选择题，而 grilling 要的恰恰相反：由你用自己的话回答的开放问题，一次一个决策分支。我试过 `AskUserQuestion` 那套 UI，不想要它进这些 skill。
 
-If you prefer your harness's question tool, say so in your own `CLAUDE.md` / `AGENTS.md` ("when grilling, ask via AskUserQuestion"). That's a one-line, per-user preference, and it doesn't need the shared skill to know about it.
+如果你偏爱自己 harness 的提问工具，就在你自己的 `CLAUDE.md` / `AGENTS.md` 里说明（「grilling 时通过 AskUserQuestion 提问」）。那是一行、按用户走的偏好，不需要共享的 skill 知道它。
 
-## Prior requests
+## 以往请求
 
-- #19: "grill-me: not always using the question tool"
-- #643: "Proposal: Use AskQuestion for structured input during grilling sessions"
-- #840: "Use host's question tool for grilling sessions"
-- #1107: "Grilling doesn't use Agent's native QA tool OOTB"
-- #1152: "Proposal: experimental HTML questionnaire mode for batch grilling"
+- #19：「grill-me：并不总是用 question tool」
+- #643：「提案：grilling 会话期间用 AskQuestion 做结构化输入」
+- #840：「grilling 会话使用宿主的 question tool」
+- #1107：「Grilling 开箱不使用 Agent 的原生问答工具」
+- #1152：「提案：为批量 grilling 提供实验性的 HTML 问卷模式」
