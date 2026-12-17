@@ -14,7 +14,7 @@ Skills 按 bucket folder 组织在 `skills/` 下：
 
 顶层 `README.md` 中的每个 skill 条目都必须把 skill 名称链接到其 `SKILL.md`。
 
-每个 bucket folder 都有一个 `README.md`，列出该 bucket 的每个 skill 并附一行描述，skill 名称链接到其 `SKILL.md`。promoted bucket 的 `README.md` 与顶层 `README.md` 把条目分成 **User-invoked** 和 **Model-invoked**；非 promoted bucket 的 `README.md`（`misc/`、`in-progress/`）使用平铺列表。
+每个 bucket folder 都有一个 `README.md`，列出该 bucket 的每个 skill 并附一行描述，skill 名称链接到其 `SKILL.md`。中文译本中每个条目同时给出 `-zh` 版本与英文原文的链接。promoted bucket 的 `README.md` 与顶层 `README.md` 把条目分成 **User-invoked** 和 **Model-invoked**；非 promoted bucket 的 `README.md`（`misc/`、`in-progress/`）使用平铺列表。
 
 `engineering/` 和 `productivity/` 里的 skills 还有面向人的文档页面，位于 `docs/<bucket>/<skill-name>.md`（docs 树在这两个 bucket folder 下镜像 `skills/`）。无论哪个 bucket，公开 URL 都是 `https://aihero.dev/skills-<skill-name>`：docs 路径只是仓库组织方式。在 `engineering/` 或 `productivity/` 新增、重命名或改变 skill 的行为时，按 [.agents/writing-docs.md](./.agents/writing-docs.md) 创建或重新同步其文档页面。完成的页面有四节：**What it does**、**When to reach for it**、**Common questions**、**It's working if**。`writing-docs.md` 提供模板、章节顺序和找问题的方法。非 promoted bucket（`misc/`、`in-progress/`、`deprecated/`）的 skills 没有文档页面。唯一例外是某个 promoted skill 被整体删除：它的页面保留并标记 archived（见 `writing-docs.md`）。
 
