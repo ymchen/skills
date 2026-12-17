@@ -9,7 +9,7 @@
     {
       "name": "mattpocock-skills",
       "source": "./",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "description": "Matt Pocock 的 agent skills 简体中文译本：grilling、spec/ticket 流程、TDD、code review、domain modelling 等。",
       "category": "engineering",
       "keywords": [
