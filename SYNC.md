@@ -1,5 +1,7 @@
 # 中文译文同步记录
 
+当前同步基线：`mattpocock/skills@0cf239c`（2026-12-17）。
+
 本仓库在 `mattpocock/skills` 的基础上，为每个 skill 维护一份 `-zh` 简体中文译文。上游内容变化时，用下面的流程把对应译文刷新到最新。
 
 ## 目录约定
@@ -42,7 +44,7 @@ node scripts/zh-status.mjs --write
 - 翻译自然语言：正文、标题、`description`、`agents/openai.yaml` 的 `short_description`。
 - 原样保留：目录名、skill 名、slash command、代码块、inline code、文件路径、URL、package 名、frontmatter 键名、YAML/JSON 键名、表格结构与 Markdown 结构。
 - 译文里引用其他 skill 时用英文原名，不加 `-zh` 后缀；相对路径（如 `../retro/SKILL.md`）保持不变。
-- 术语按仓库根目录 `GLOSSARY.md` 与下面的术语表执行；同一概念全文只用一种叫法。
+- 术语按 [TRANSLATION-GLOSSARY.md](./TRANSLATION-GLOSSARY.md) 与 [GLOSSARY.md](./GLOSSARY.md) 执行，下面的术语表为速查；同一概念全文只用一种叫法。
 - 拿不准是否影响行为时，先原样保留并标记待复核，不要悄悄改写。
 
 ## 术语表

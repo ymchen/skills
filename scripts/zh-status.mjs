@@ -121,7 +121,7 @@ if (asJson) {
   section("Changed outside skill directories (no translation needed)", outOfScope, (r) => `${r.change.padEnd(8)} ${r.file}`);
 
   if (pending === 0) console.log("Translations are up to date.");
-  else console.log(`${pending} file(s) need translation. See docs/zh/SYNC.md.`);
+  else console.log(`${pending} file(s) need translation. See SYNC.md.`);
 }
 
 if (check && pending > 0) process.exit(1);
