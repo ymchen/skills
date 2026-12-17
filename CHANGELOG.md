@@ -100,7 +100,7 @@
 
 - [#1540](https://github.com/mattpocock/skills/pull/1540) [`e4d08bb`](https://github.com/mattpocock/skills/commit/e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1) Thanks [@mattpocock](https://github.com/mattpocock)! - `wizard`: the script no longer exits before printing anything on macOS terminals that don't support dim text. Thanks to @the-kwisatz-haderach.
 
-- [`77adbeb`](https://github.com/mattpocock/skills/commit/77adbeb3df1719389df9c0a0b46831ddf9ffe291) Thanks [@ymchen](https://github.com/ymchen)! - 中文译本收尾：bucket README 全部改为中文并同时列出 `-zh` 与英文原文，`-zh` skill 内部的斜杠命令统一带 `-zh` 后缀，issue 模板、CONTRIBUTING、SCOPE 的链接改指本仓库，去掉尚未被 skills.sh 收录的徽章，plugin 与 marketplace 的 owner、homepage、changelog 指向本仓库。
+- [`77adbeb`](https://github.com/ymchen/skills/commit/77adbeb3df1719389df9c0a0b46831ddf9ffe291) Thanks [@ymchen](https://github.com/ymchen)! - 中文译本收尾：bucket README 全部改为中文并同时列出 `-zh` 与英文原文，`-zh` skill 内部的斜杠命令统一带 `-zh` 后缀，issue 模板、CONTRIBUTING、SCOPE 的链接改指本仓库，去掉尚未被 skills.sh 收录的徽章，plugin 与 marketplace 的 owner、homepage、changelog 指向本仓库。
 
 ## 1.3.2
 
