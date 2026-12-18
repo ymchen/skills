@@ -1,0 +1,40 @@
+#!/bin/sh
+# Validate the commit message with Cocogitto before the commit is created.
+#
+# Installed into .git/hooks/commit-msg by `cog install-hook --all`. The real
+# logic lives here so it is versioned with the repository; .git/hooks is not.
+#
+# Merge and fixup commits are skipped: git writes their messages, not the author.
+
+cog_bin=""
+
+# COG_BIN overrides detection, but only when it points at something runnable.
+if [ -n "${COG_BIN:-}" ] && [ -x "$COG_BIN" ]; then
+  cog_bin="$COG_BIN"
+fi
+
+if [ -z "$cog_bin" ] && command -v cog >/dev/null 2>&1; then
+  cog_bin=$(command -v cog)
+fi
+
+if [ -z "$cog_bin" ]; then
+  for candidate in \
+    /c/ProgramData/chocolatey/bin/cog.exe \
+    /c/ProgramData/chocolatey/bin/cog \
+    "$HOME/.cargo/bin/cog" \
+    /usr/local/bin/cog
+  do
+    if [ -x "$candidate" ]; then
+      cog_bin="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$cog_bin" ]; then
+  echo "commit-msg: cog not found, skipping the conventional commit check." >&2
+  echo "commit-msg: install it from https://docs.cocogitto.io/ to enable the check." >&2
+  exit 0
+fi
+
+exec "$cog_bin" verify -i --ignore-fixup-commits --file "$1"

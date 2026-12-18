@@ -1,0 +1,9 @@
+tag_prefix = "v"
+from_latest_tag = true
+ignore_merge_commits = true
+ignore_fixup_commits = true
+disable_changelog = true
+disable_bump_commit = true
+
+[git_hooks]
+commit-msg = { script = "#!/bin/sh\n# Shim installed by `cog install-hook --all`.\n# The real check lives in .githooks/commit-msg so it is versioned with the repo.\nexec sh ./.githooks/commit-msg \"$1\"" }
