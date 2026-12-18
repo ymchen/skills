@@ -37,6 +37,8 @@ skills.sh 与 plugin 方式每个 agent 只选其一：两种都装会让每个 
 
 欢迎通过 Issue 或 Pull Request 反馈译文问题。贡献流程见 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [SCOPE.md](./SCOPE.md)。
 
+上游项目的提交统计、发行说明致谢和本中文译本维护者见 [CONTRIBUTORS.md](./CONTRIBUTORS.md)。
+
 ## 原版 README 翻译
 
 我每天用于真实工程工作的 agent skills，不是 vibe coding。
