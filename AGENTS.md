@@ -37,6 +37,22 @@ Skills 按 bucket folder 组织在 `skills/` 下：
 
 ## Agent skills
 
+### Issue tracker
+
+Issues 存放在 GitHub 的 `ymchen/skills`（用 `gh` CLI；默认仓库已指向它，不要提交到上游 `mattpocock/skills`）。见 `docs/agents/issue-tracker.md`。
+
 ### Triage labels
 
-Canonical names, unchanged. See `docs/agents/triage-labels.md`. Issues are judged against [`SCOPE.md`](./SCOPE.md).
+五个 canonical triage roles，标签字符串与角色同名。见 `docs/agents/triage-labels.md`。每个 issue 都要对照 [`SCOPE.md`](./SCOPE.md) 判断。
+
+### Domain docs
+
+single-context：仓库根目录一个 `GLOSSARY.md`，ADR 在 `.agents/adr/`。见 `docs/agents/domain.md`。
+
+### Commit conventions
+
+提交信息遵循 Conventional Commits，由 `cog` 通过 commit-msg hook 校验。见 `docs/agents/commit-conventions.md`。
+
+### 中文输出
+
+使用简体中文交流时，表达应自然、直接。普通叙述使用完整中文；专用概念首次出现时可附英文，后文沿用一致的中文称呼。产品名、命令、代码标识符和配置值保持原样。提问、任务和状态汇报应清楚说明实际行动与结果，不逐字直译英文，不堆砌术语。涉及状态、条件和操作时，保持含义准确。
